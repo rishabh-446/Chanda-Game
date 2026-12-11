@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4ead8">
+<title>Chanda — Online Board Game</title>
+<style>
+:root{color-scheme:light;--bg:#eaf8f2;--paper:#ffffff;--ink:#183b35;--muted:#648078;--line:#c6e5d9;--accent:#087f68;--shadow:0 10px 28px #174e3b18}
+[data-theme="dark"]{color-scheme:dark;--bg:#1f211e;--paper:#2a2d28;--ink:#f5ead8;--muted:#c0b29d;--line:#514b40;--accent:#d89a67;--shadow:0 10px 28px #0005}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input{font:inherit}button{border:0;border-radius:12px;padding:11px 15px;background:var(--accent);color:#fff;font-weight:700;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}.small{padding:7px 10px;font-size:.9rem}.wrap{width:min(100%,980px);margin:auto;padding:16px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.brand{font-size:1.8rem;font-weight:900;letter-spacing:.02em}.sub{color:var(--muted);font-size:.92rem}.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:150px}.field input{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink)}.hidden{display:none!important}.seats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.seat{border:1px solid var(--line);border-radius:13px;padding:12px;display:flex;gap:9px;align-items:center;min-height:66px}.dot{width:12px;height:12px;border-radius:50%;flex:none}.statusdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px;background:#aaa}.statusdot.on{background:#38a169}.statusdot.off{background:#d66}.boardlayout{display:grid;grid-template-columns:1fr;gap:12px}.board{position:relative;width:min(100%,540px);aspect-ratio:1;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);gap:3px;padding:5px;background:#34a88a;border-radius:18px;box-shadow:var(--shadow);touch-action:manipulation}.cell{background:#f4fff8;border-radius:6px;position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;color:#3d2b1e}.cell.blank{background:#cdeee0}.cell.inner{background-color:#e1f6eb;background-image:linear-gradient(45deg,transparent 48.8%,#77c8ad 49.5%,#77c8ad 50.5%,transparent 51.2%),linear-gradient(-45deg,transparent 48.8%,#77c8ad 49.5%,#77c8ad 50.5%,transparent 51.2%)}.cell.center{background:#fff3c4;border:3px solid #e1a92e;flex-direction:column;font-size:clamp(.58rem,2.5vw,.9rem);font-weight:900}.cell.chita{border:3px solid var(--pc);background-image:linear-gradient(45deg,transparent 48.8%,color-mix(in srgb,var(--pc) 65%,white) 49.5%,color-mix(in srgb,var(--pc) 65%,white) 50.5%,transparent 51.2%),linear-gradient(-45deg,transparent 48.8%,color-mix(in srgb,var(--pc) 65%,white) 49.5%,color-mix(in srgb,var(--pc) 65%,white) 50.5%,transparent 51.2%);background-color:color-mix(in srgb,var(--pc) 20%,#f4fff8);flex-direction:column;font-size:clamp(.5rem,2vw,.76rem);font-weight:900}.cell.legal{outline:4px solid #ffdb59;outline-offset:-4px;cursor:pointer;animation:pulse 1.2s infinite}.cell.legal:after{content:"";position:absolute;bottom:2px;font-size:clamp(.38rem,1.5vw,.55rem);font-weight:900;background:#fff3a9;padding:0 3px;border-radius:4px}.goti-stack{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px;max-width:100%;padding:2px}.goti{width:clamp(11px,2.6vw,19px);height:clamp(11px,2.6vw,19px);border-radius:50%;border:2px solid #fff8;box-shadow:0 1px 3px #0005;display:flex;align-items:center;justify-content:center;color:white;font-size:9px;font-weight:900}.goti.own{box-shadow:0 0 0 2px #fff,0 0 0 4px #5b4935}.goti.movable{animation:gotiBlink .85s ease-in-out infinite;cursor:pointer;transform:scale(1.12)}@keyframes gotiBlink{0%,100%{box-shadow:0 0 0 2px #fff,0 0 0 4px #ffd447;filter:brightness(1)}50%{box-shadow:0 0 0 4px #fff,0 0 0 7px #ffd447;filter:brightness(1.35)}}.label{font-size:clamp(.42rem,1.7vw,.68rem);line-height:1.1;text-align:center}.dice{display:flex;gap:7px;align-items:center;justify-content:center;padding:8px}.stick{width:36px;height:70px;border-radius:12px;background:linear-gradient(100deg,#8c5c31,#d4a36a 45%,#89572d);border:2px solid #684326;box-shadow:inset 2px 0 #f2d0a0;position:relative;transform:rotate(-3deg)}.stick.down{transform:rotate(3deg) scaleY(-1);background:linear-gradient(100deg,#6f492d,#b77b43 45%,#754725)}.stick:after{content:"";position:absolute;left:7px;right:7px;top:15px;height:4px;background:#51331e;border-radius:5px;box-shadow:0 13px #51331e,0 26px #51331e}.turnbanner{border-radius:13px;padding:12px;background:color-mix(in srgb,var(--accent) 12%,var(--paper));border:1px solid var(--line);font-weight:800}.scoregrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.score{border:1px solid var(--line);border-radius:12px;padding:10px}.scorehead{display:flex;align-items:center;gap:7px;font-weight:800}.score p{margin:5px 0 0;color:var(--muted);font-size:.9rem}.actions{display:flex;gap:8px;flex-wrap:wrap}.notice{min-height:24px;color:var(--muted);margin-top:8px}.reactionbar{display:flex;gap:7px;flex-wrap:wrap}.reactionbar button{font-size:1.1rem;padding:7px 11px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}.reactionpop{font-size:1.4rem;margin-left:5px}.timer{font-variant-numeric:tabular-nums;font-weight:900}.rules summary{font-weight:800;cursor:pointer}.rules li{margin:5px 0;color:var(--muted)}.footer{color:var(--muted);text-align:center;font-size:.85rem;padding:8px}
+@keyframes pulse{50%{outline-color:#f6a800}}
+@media(min-width:780px){.boardlayout{grid-template-columns:minmax(320px,1.1fr) minmax(260px,.9fr);align-items:start}.board{width:100%;max-width:540px}.scoregrid{grid-template-columns:1fr 1fr}}
+
+/* Chanda welcome and mode-selection experience */
+.welcome{text-align:center;padding:clamp(18px,5vw,48px) 8px}.hero-mark{width:78px;height:78px;margin:0 auto 12px;border-radius:26px;display:grid;place-items:center;background:linear-gradient(145deg,#f6d78e,#d79a4c);color:#fff;font-size:2.7rem;box-shadow:0 12px 30px #9c642d35;animation:floatMark 3s ease-in-out infinite}
+.welcome h1{font-size:clamp(3rem,10vw,5rem);line-height:1;margin:8px 0;color:#8a4d2b;letter-spacing:-.06em}.eyebrow{font-size:.72rem;font-weight:900;letter-spacing:.18em;color:#a16d42}.welcome .field{max-width:360px;margin:26px auto 14px;text-align:left}.primary{background:linear-gradient(135deg,#a95e35,#d18a4b);box-shadow:0 8px 18px #9b5c3430}.big{font-size:1.12rem;padding:15px 30px;border-radius:16px;min-width:min(100%,280px)}.big span{margin-left:18px}.music-toggle{display:block;margin:12px auto}.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:20px}.mode-card{min-height:145px;padding:18px;border-radius:18px;background:linear-gradient(150deg,#fffdf7,#f8ead7);border:1px solid #ead5b8;color:#563b2c;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:8px;box-shadow:0 8px 18px #81532a10}.mode-card:hover{transform:translateY(-3px);box-shadow:0 12px 22px #81532a20}.mode-card small{color:#8d7868;font-weight:500}.mode-icon{font-size:1.7rem;color:#b56e3d}.setup-screen{max-width:650px;margin:auto;padding:10px}.setup-screen>.field{margin:15px 0}.setup-screen select{padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink)}.backBtn{margin-bottom:14px}.room-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.join-card{cursor:default}.join-card .field{width:100%;margin:0}.board{background:#7f4c32;border:7px solid #d8b27a;border-radius:22px;box-shadow:0 15px 35px #53351d35}.cell{border-radius:4px}.cell.blank{background:#e5c99c}.cell.inner{background-color:#f5e6c8;background-image:linear-gradient(45deg,transparent 48.8%,#d6b27c 49.5%,#d6b27c 50.5%,transparent 51.2%),linear-gradient(-45deg,transparent 48.8%,#d6b27c 49.5%,#d6b27c 50.5%,transparent 51.2%)}.cell.chita{background-color:color-mix(in srgb,var(--pc) 18%,#fff5df);border:3px solid var(--pc)}.cell.center{background:#f4d58b;border-color:#b97838;color:#633e24}.stick{border-radius:50% / 12%;height:76px;box-shadow:inset 5px 0 7px #fff6,inset -5px 0 8px #422b1b70,0 7px 10px #0003;transition:transform .75s cubic-bezier(.2,.8,.2,1)}.stick.down{background:linear-gradient(90deg,#55351f,#9a6944 48%,#55351f);transform:rotate(180deg)}.dice.rolling .stick{animation:stickRoll .8s cubic-bezier(.2,.8,.2,1)}@keyframes stickRoll{0%{transform:translateY(-25px) rotate(-25deg)}45%{transform:translateY(10px) rotate(35deg)}100%{transform:translateY(0) rotate(0)}}@keyframes floatMark{50%{transform:translateY(-7px) rotate(4deg)}}.goti.movable{animation:gotiBlink .85s ease-in-out infinite}
+
+/* CHANDA VISUAL REFINEMENT */
+:root{--bg:#101b19;--paper:#1b2925;--ink:#f4ead8;--muted:#b5c1b4;--line:#45584c;--accent:#d7a45e;--shadow:0 18px 48px #0007}
+body{background:radial-gradient(ellipse at 50% -15%,#395448 0%,#172521 48%,#0c1412 100%);color:var(--ink);font-family:Georgia,"Palatino Linotype",serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:radial-gradient(#e7c88c 1px,transparent 1px);background-size:34px 34px;animation:starDrift 28s linear infinite}
+@keyframes starDrift{to{background-position:68px 102px}}
+.wrap{width:min(100%,1120px);padding:clamp(12px,3vw,28px);position:relative}
+.top{padding:10px 4px 18px;border-bottom:1px solid #c49a5733}
+.brand{font-family:Georgia,serif;font-size:2rem;letter-spacing:.08em;color:#f4d69d;text-shadow:0 3px 18px #d99b4a55}
+.sub{color:#b8c6b9}
+.panel{background:linear-gradient(145deg,#24352eeb,#17231ff2);border:1px solid #b18a5144;border-radius:24px;box-shadow:0 20px 55px #0005,inset 0 1px #ffffff12;backdrop-filter:blur(14px);padding:clamp(16px,3vw,26px)}
+button{font-family:inherit;transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+button:not(:disabled):hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 12px 25px #0005}
+button:active{transform:translateY(1px) scale(.98)}
+.primary,button:not(.secondary):not(.mode-card):not(.reactionbar button){background:linear-gradient(135deg,#b8793e,#e0b56e);color:#26190f;border:1px solid #f1d39a;box-shadow:0 8px 24px #b8793e33}
+.secondary{background:#263a32;color:#f4ead8;border:1px solid #8c9b8066}
+.welcome{position:relative;padding:clamp(34px,8vw,86px) 10px;isolation:isolate}
+.welcome:before{content:"";position:absolute;z-index:-1;width:min(72vw,480px);height:min(72vw,480px);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-52%);background:radial-gradient(circle,#c58b4b26 0%,#c58b4b0b 48%,transparent 70%);animation:heroGlow 4s ease-in-out infinite}
+@keyframes heroGlow{50%{transform:translate(-50%,-52%) scale(1.12);opacity:.65}}
+.hero-mark{width:96px;height:96px;border-radius:30px;background:linear-gradient(145deg,#f0d59d,#98602e);box-shadow:0 15px 50px #c28a4d55,inset 0 2px 4px #fff9;font-size:3.1rem;animation:markFloat 4s ease-in-out infinite}
+@keyframes markFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+.welcome h1{font-family:Georgia,serif;color:#f2d29a;text-shadow:0 8px 30px #d49a4d55;letter-spacing:.015em;font-size:clamp(3.8rem,12vw,6.5rem);animation:titleReveal 1s both}
+@keyframes titleReveal{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+.eyebrow{color:#d7ae72;letter-spacing:.25em}
+.welcome .field{color:#e9ddc7}
+.field input,.setup-screen select{background:#101b18;color:#f7ecd9;border:1px solid #92764f;border-radius:15px}
+.big{border-radius:999px;letter-spacing:.04em}
+.mode-grid{gap:16px}
+.mode-card{position:relative;overflow:hidden;min-height:160px;border:1px solid #b88e574d;border-radius:22px;background:linear-gradient(145deg,#31463a,#1b2b24);color:#f3e5c8;box-shadow:0 14px 30px #0004;transition:transform .3s,box-shadow .3s}
+.mode-card:before{content:"";position:absolute;inset:-80% auto -80% -45%;width:35%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#fff2,transparent);transition:left .6s}
+.mode-card:hover:before{left:130%}
+.mode-card small{color:#c2c6b5}
+.mode-icon{color:#e7bd79;font-size:2rem}
+.setup-screen{padding:20px 8px}
+.setup-screen select{min-height:48px;box-shadow:0 8px 20px #0003}
+.board{background:linear-gradient(145deg,#9b6a3e,#4b2c1b);border:8px solid #d6b27b;box-shadow:0 24px 60px #0009,inset 0 0 0 2px #6c4729;border-radius:18px}
+.cell{box-shadow:inset 0 1px #fff6, inset 0 -2px #65492c18}
+.cell.blank{background:linear-gradient(145deg,#c49b65,#8e603d)}
+.cell.inner{background-color:#ead6ae;background-image:linear-gradient(45deg,transparent 48.5%,#b98d55 49.5%,#b98d55 50.5%,transparent 51.5%),linear-gradient(-45deg,transparent 48.5%,#b98d55 49.5%,#b98d55 50.5%,transparent 51.5%)}
+.goti{box-shadow:0 4px 7px #0008,inset 0 2px 3px #fff8!important}
+.dice{perspective:900px;min-height:110px}
+.stick{width:42px;height:78px;border-radius:50% / 13%;background:linear-gradient(90deg,#6b4225,#c08a4e 35%,#e4c28a 52%,#8a5a32);border:1px solid #e2bd83;box-shadow:inset 5px 0 8px #fff6,inset -6px 0 9px #422b1b88,0 12px 18px #0007;transform-style:preserve-3d}
+.stick:after{background:#fff0;box-shadow:none}
+.stick.down{background:linear-gradient(90deg,#4b2d1b,#80512f 48%,#4b2d1b);transform:rotate(180deg);box-shadow:inset 4px 0 8px #fff2,inset -5px 0 8px #160e09aa,0 12px 18px #0007}
+.dice.rolling .stick{animation:woodenTumble .95s cubic-bezier(.18,.76,.22,1)}
+@keyframes woodenTumble{0%{transform:translateY(-75px) rotateX(0) rotateZ(-35deg) scale(1.08);filter:brightness(1.3)}38%{transform:translateY(18px) rotateX(240deg) rotateZ(160deg) scale(.94)}66%{transform:translateY(-10px) rotateX(390deg) rotateZ(260deg)}100%{transform:translateY(0) rotateX(540deg) rotateZ(360deg);filter:brightness(1)}}
+.turnbanner{background:linear-gradient(100deg,#3a4c3c,#25372d);border:1px solid #b98e5a66;color:#f6e5c4}
+.score{background:#101c18;border-color:#64775f;border-radius:16px}
+.score p{color:#bdc7b8}
+.footer{color:#9eaa9c}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+.floating-choice-wrap{margin:8px 0 20px}
+.floating-choice-title{font-size:.9rem;color:#d9bd8e;margin:8px 0;font-weight:700;letter-spacing:.04em}
+.native-choice-hidden{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+.floating-choices{display:flex;gap:12px;flex-wrap:wrap}
+.choice-orb{min-width:76px;min-height:66px;border-radius:20px;background:linear-gradient(145deg,#30483a,#182720);border:1px solid #9b8159;color:#f2dfbc;box-shadow:0 8px 20px #0005;animation:orbRise .45s both}
+.choice-orb.selected{background:linear-gradient(145deg,#e8c27d,#b67b3f);color:#291b10;border:1px solid #ffe0a1;box-shadow:0 0 0 3px #e7bf7644,0 12px 28px #0006;transform:translateY(-4px)}
+@keyframes orbRise{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
+
+/* Chanda polish pass: tactile wooden board, floating choices and proper stick faces */
+:root{--gold:#e7bd76;--wood:#69442e;--wood-light:#a8794d;--felt:#17352c}
+body{background:radial-gradient(ellipse at 50% 0%,#365b49 0%,#182a23 48%,#0c1512 100%);}
+.panel{backdrop-filter:blur(12px);background:linear-gradient(145deg,#23372fef,#172720f5);border:1px solid #b68a5540;box-shadow:0 18px 50px #0006,inset 0 1px #ffffff12}
+.welcome{position:relative;isolation:isolate;min-height:390px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;border-radius:26px;background:radial-gradient(ellipse at 50% 42%,#49634a 0%,#263c31 42%,#17271f 100%);box-shadow:inset 0 0 80px #080e0b88,0 20px 55px #0005}
+.welcome:before,.welcome:after{content:"";position:absolute;z-index:-1;border:1px solid #e8c98b35;border-radius:50%;width:min(72vw,440px);aspect-ratio:1;animation:chandaOrbit 22s linear infinite}
+.welcome:after{width:min(92vw,560px);animation-duration:34s;animation-direction:reverse}
+@keyframes chandaOrbit{to{transform:rotate(360deg)}}
+.hero-mark{background:linear-gradient(145deg,#f4d99c,#ad713e 70%,#6d452c);box-shadow:0 0 0 8px #f1d49a12,0 0 45px #edc77a55,inset 0 2px #fff9;animation:heroReveal 1.1s cubic-bezier(.2,.8,.2,1) both,floatMark 4s ease-in-out 1.1s infinite}
+@keyframes heroReveal{from{opacity:0;transform:translateY(28px) scale(.72);filter:blur(8px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.welcome h1{color:#f4d9a4;text-shadow:0 5px 24px #0008;animation:titleReveal 1s .18s both}
+@keyframes titleReveal{from{opacity:0;letter-spacing:.18em;filter:blur(8px)}to{opacity:1;letter-spacing:-.06em;filter:blur(0)}}
+.big.primary{position:relative;overflow:hidden;border:1px solid #f4d9a477;background:linear-gradient(120deg,#89502f,#c38a4d 48%,#89502f);box-shadow:0 10px 30px #0005,inset 0 1px #fff7;transition:transform .25s,box-shadow .25s}
+.big.primary:after{content:"";position:absolute;inset:-80% auto -80% -35%;width:25%;transform:rotate(22deg);background:#fff5;filter:blur(8px);animation:buttonSheen 4s ease-in-out infinite}
+@keyframes buttonSheen{0%,55%{left:-35%}100%{left:125%}}
+.mode-card,.choice-orb{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s;will-change:transform}
+.mode-card{background:linear-gradient(145deg,#30483b,#1b2d25);border:1px solid #d9b77955;color:#f4e5c8;box-shadow:0 12px 26px #0004,inset 0 1px #fff1}
+.mode-card small{color:#c5b89f}.mode-card:hover,.mode-card:focus-visible{transform:translateY(-6px) scale(1.015);border-color:#e8c47d;box-shadow:0 18px 34px #0006,0 0 0 3px #e8c47d18}
+.floating-choice-wrap{margin:12px 0 18px}.floating-choice-title{font-size:.82rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#d9bd8a;margin-bottom:10px}.floating-choices{display:flex;flex-wrap:wrap;gap:12px}.choice-orb{min-width:86px;min-height:62px;border-radius:18px;padding:12px 18px;background:linear-gradient(145deg,#30483b,#1b2d25);border:1px solid #d6b77a66;color:#f4e8d2;box-shadow:0 8px 18px #0004,inset 0 1px #fff2}.choice-orb:hover{transform:translateY(-4px)}.choice-orb.selected{background:linear-gradient(145deg,#d6ad68,#8d5c35);border-color:#ffe0a1;color:#20180f;box-shadow:0 0 0 3px #e9c78335,0 12px 25px #0005;transform:translateY(-3px)}
+.board{background:linear-gradient(145deg,#9c7046,#4d3021);border:8px solid #bd9560;box-shadow:0 24px 55px #0008,inset 0 0 0 2px #f1d5a055,inset 0 0 28px #28170d88;border-radius:24px;padding:7px;gap:4px}
+.cell{box-shadow:inset 0 1px #fff9,inset 0 -2px #79573522}.cell.blank{background:linear-gradient(145deg,#c9a77a,#9a7048)}.cell:not(.blank){background-color:#f2dfbd}.cell.inner{background-color:#e9d2a8;background-image:linear-gradient(45deg,transparent 48.5%,#b78c55 49.4%,#b78c55 50.6%,transparent 51.5%),linear-gradient(-45deg,transparent 48.5%,#b78c55 49.4%,#b78c55 50.6%,transparent 51.5%)}
+.cell.chita{padding:3px;background-color:color-mix(in srgb,var(--pc) 24%,#f5e6c9);box-shadow:inset 0 0 18px color-mix(in srgb,var(--pc) 20%,transparent),inset 0 1px #fff}.chita-name{position:absolute;top:3px;left:3px;right:3px;text-align:center;font:800 clamp(8px,1.6vw,11px)/1.1 system-ui,sans-serif;color:#382719;text-shadow:0 1px #fff9;pointer-events:none}
+.goti{box-shadow:0 3px 5px #0008,inset 0 2px 2px #fff8,inset 0 -3px 3px #0005;border:2px solid #f9e9c8!important;transition:transform .22s,filter .22s}.goti.movable{animation:gotiBlink .9s ease-in-out infinite,tokenFloat 1.8s ease-in-out infinite;z-index:3}@keyframes tokenFloat{50%{transform:translateY(-3px) scale(1.15)}}
+.dice{perspective:900px;min-height:125px;gap:12px;position:relative}.stick{width:42px;height:82px;position:relative;border-radius:48% / 13%;transform-style:preserve-3d;background:linear-gradient(90deg,#eee6d3 0%,#fffdf3 28%,#e9dfc9 72%,#b8aa91 100%);border:1px solid #8c7a60;box-shadow:inset 4px 0 7px #fff,inset -5px 0 8px #75634b66,0 10px 13px #0006;overflow:hidden}.stick:before{content:"";position:absolute;left:3px;right:3px;top:4px;height:10px;border-radius:50%;background:linear-gradient(#fff,#e5dcc9);box-shadow:0 1px 2px #76654c55}.stick:after{content:"";position:absolute;left:9px;right:9px;top:23px;height:4px;border-radius:4px;background:#8d785c;box-shadow:0 15px #8d785c,0 30px #8d785c;opacity:.72}.stick.down{background:linear-gradient(90deg,#4a2d1c,#95613a 28%,#bd8a57 52%,#704326 100%);border-color:#3d2416;box-shadow:inset 4px 0 7px #d4a16d66,inset -5px 0 8px #1d100a99,0 10px 13px #0007;transform:rotateX(180deg)}.stick.down:before{background:linear-gradient(#b98758,#60391f)}.stick.down:after{background:#e1bd8c;box-shadow:0 15px #e1bd8c,0 30px #e1bd8c}
+.dice.rolling .stick{animation:woodenToss .95s cubic-bezier(.16,.76,.25,1) both}.dice.rolling .stick:nth-child(2){animation-delay:.04s}.dice.rolling .stick:nth-child(3){animation-delay:.09s}.dice.rolling .stick:nth-child(4){animation-delay:.13s}
+@keyframes woodenToss{0%{transform:translate3d(0,-70px,0) rotateX(0) rotateY(-35deg) rotateZ(-28deg)}32%{transform:translate3d(0,18px,40px) rotateX(230deg) rotateY(150deg) rotateZ(45deg)}55%{transform:translate3d(0,-12px,0) rotateX(330deg) rotateY(250deg) rotateZ(-18deg)}76%{transform:translate3d(0,7px,0) rotateX(390deg) rotateY(340deg) rotateZ(9deg)}100%{transform:translate3d(0,0,0) rotateX(360deg) rotateY(360deg) rotateZ(0)}}
+.turnbanner{background:linear-gradient(110deg,#284638,#1a3026);border-color:#c49b5c66;color:#f3dfb8;box-shadow:inset 0 1px #fff2,0 8px 20px #0003}.score{background:linear-gradient(145deg,#2b4035,#1b2b24);border-color:#c49b5c44}.score p{color:#c8baa1}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* Updated responsive game table: large board and compact vertical player rail. */
+.mode-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.howto{position:relative;max-width:260px;padding:10px 13px;border:1px solid #d9b77966;border-radius:12px;background:#172820;color:#f2dfbc}.howto summary{cursor:pointer;font-weight:800;white-space:nowrap}.howto ul{padding-left:18px;margin:8px 0 2px;font-size:.85rem;color:#e4d5b8}.color-picker{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 18px}.color-chip{display:flex;align-items:center;gap:8px;border:1px solid #d6b77a66;background:#1b2d25;color:#f4e8d2;border-radius:999px;padding:9px 14px}.color-chip i{width:16px;height:16px;border-radius:50%;display:inline-block}.color-chip.selected{outline:3px solid #e9c783;border-color:#ffe0a1;background:#79512e}
+#game{width:min(100%,1600px);margin:0 auto;padding:8px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,310px);grid-template-rows:auto 1fr;grid-template-areas:"board control" "board rail";gap:10px;align-items:stretch;height:calc(100dvh - 68px);min-height:0;overflow:hidden}
+#game>.panel{grid-area:control;margin:0;padding:12px}.boardlayout{display:contents}.boardlayout>#board{grid-area:board;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));width:min(100%,calc(100dvh - 105px));aspect-ratio:1;max-width:none;max-height:calc(100dvh - 105px);align-self:center;justify-self:center}.boardlayout>div:not(#board){grid-area:rail;display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden}.boardlayout>div>.panel{margin:0;padding:10px}.boardlayout>div>.panel:first-child{flex:1;min-height:0}.scoregrid{display:flex;flex-direction:column;gap:6px}.score{padding:8px 10px}.score p{font-size:.8rem;margin:2px 0}.scorehead{gap:6px}.reactionbar{gap:5px}.reactionbar button{padding:5px 8px}.wrap:has(#game:not(.hidden)){width:100%;max-width:none;padding:8px 12px}.wrap:has(#game:not(.hidden))>.top{margin-bottom:4px}.wrap:has(#game:not(.hidden))>.footer{display:none}body:has(#game:not(.hidden)){height:100dvh;min-height:0;overflow:hidden}.boardlayout>div>.panel:last-child{flex:none}.dice{min-height:78px;padding:4px}.stick{height:58px;width:32px}.turnbanner{padding:9px}
+@media(max-width:780px){#game{height:auto;min-height:calc(100dvh - 58px);overflow:auto;grid-template-columns:1fr;grid-template-rows:auto auto auto;grid-template-areas:"control" "board" "rail"}body:has(#game:not(.hidden)){height:auto;min-height:100dvh;overflow:auto}.boardlayout>#board{width:min(94vw,62dvh);max-height:none}.boardlayout>div{overflow:visible}.scoregrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.boardlayout>div>.panel:first-child{flex:none}.wrap:has(#game:not(.hidden)){padding:6px}.mode-heading{display:block}.howto{margin:10px 0;max-width:none}}
+
+.player-roll{margin-top:6px;padding:5px 10px;font-size:.78rem}
+
+/* PLAYER POSITIONS AROUND THE BOARD */
+#game{
+  display:block;
+  width:100%;max-width:none;margin:0;padding:0;
+  height:calc(100dvh - 74px);min-height:0;overflow:hidden;
+}
+.chanda-table{
+  width:100%;height:100%;display:grid;
+  grid-template-columns:minmax(118px, .24fr) minmax(420px, min(70dvh, 720px)) minmax(118px, .24fr);
+  grid-template-rows:minmax(58px,auto) minmax(0,1fr) minmax(58px,auto);
+  grid-template-areas:". top ." "left center right" ". bottom .";
+  gap:6px 12px;justify-content:center;align-items:center;
+}
+.player-seat{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center}
+.player-seat.at-top{grid-area:top}
+.player-seat.at-left{grid-area:left}
+.player-seat.at-right{grid-area:right}
+.player-seat.at-bottom{grid-area:bottom}
+.table-center{grid-area:center;min-width:0;min-height:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.game-control{width:100%;margin:0!important;padding:7px 10px!important;flex:none}
+.game-control .turnbanner{padding:7px 10px;font-size:.9rem}
+.dice-meta{justify-content:space-between;margin-top:4px!important;font-size:.76rem}
+.game-control .dice{min-height:48px;padding:3px;gap:9px}
+.game-control .stick{height:43px;width:28px}
+.game-control-actions{justify-content:center}
+.game-control .notice{min-height:0;margin:2px 0 0;font-size:.76rem}
+#rematchBtn{padding:5px 12px;font-size:.75rem}
+#board{position:relative;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(5,minmax(0,1fr))!important;width:min(100%,calc(100dvh - 278px));height:auto;aspect-ratio:1;max-width:none;max-height:calc(100dvh - 278px);margin:0;align-self:center;justify-self:center}
+.player-podium{width:100%;min-width:0;border:1px solid #c49b5c77;border-radius:13px;padding:7px;background:linear-gradient(145deg,#2c4236ed,#17261ff5);box-shadow:0 8px 20px #0005;color:#f4ead8;position:relative}
+.player-podium.current-turn{border-color:#f1c774;box-shadow:0 0 0 2px #e6bd7355,0 10px 24px #0006}
+.podium-head{display:flex;align-items:center;gap:6px;min-width:0}
+.player-number{flex:none;border-radius:8px;padding:3px 6px;background:#e3bd7a;color:#291b0f;font:900 .68rem/1.1 system-ui,sans-serif}
+.podium-name{font-weight:900;font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.podium-status{margin-left:auto;flex:none;font-size:.62rem;color:#c8bea8;white-space:nowrap}
+.podium-stats{font:600 .65rem/1.25 system-ui,sans-serif;color:#c9c0ad;margin-top:4px;white-space:normal}
+.podium-actions{display:flex;align-items:center;gap:5px;margin-top:5px}
+.player-roll{flex:1;min-width:0;margin:0;padding:5px 7px;border-radius:8px;font-size:.68rem;line-height:1.2;background:linear-gradient(120deg,#a66e3c,#d2a15d);color:#21170e}
+.player-roll:disabled{opacity:.42;filter:saturate(.4)}
+.player-emoji{flex:none;padding:4px 7px;border-radius:8px;background:#1b3027;border:1px solid #d2b27566;color:#f7e5c5;font-size:.95rem;line-height:1}
+.player-emoji:disabled{opacity:.35}
+.emoji-palette{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.emoji-palette button{padding:3px 5px;border-radius:7px;background:#14231d;border:1px solid #d2b27555;font-size:.84rem;line-height:1.2}
+.reaction-bubble{position:absolute;right:5px;top:-23px;z-index:6;border-radius:20px;background:#fff3d5;color:#362416;padding:3px 8px;font-size:1rem;box-shadow:0 4px 12px #0007;animation:reactionPop .25s ease-out}
+@keyframes reactionPop{from{opacity:0;transform:scale(.5) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.player-seat.at-left .player-podium,.player-seat.at-right .player-podium{max-width:155px}
+.player-seat.at-left .podium-actions,.player-seat.at-right .podium-actions{flex-wrap:wrap}
+.player-seat.at-left .player-roll,.player-seat.at-right .player-roll{flex-basis:100%}
+.player-seat.at-left .podium-name,.player-seat.at-right .podium-name{max-width:76px}
+.player-seat.at-top .player-podium,.player-seat.at-bottom .player-podium{max-width:220px;min-height:88px;display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:7px 9px}
+.player-seat.at-top .podium-head,.player-seat.at-bottom .podium-head{width:100%;min-width:0}
+.player-seat.at-top .podium-stats,.player-seat.at-bottom .podium-stats{display:block;width:100%;margin:2px 0 0;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}
+.player-seat.at-top .podium-actions,.player-seat.at-bottom .podium-actions{width:100%;margin:2px 0 0;min-width:0}
+.player-seat.at-top .player-roll,.player-seat.at-bottom .player-roll{min-width:70px}
+.player-seat.at-top .podium-head,.player-seat.at-bottom .podium-head{gap:4px}
+.player-seat.at-top .podium-name,.player-seat.at-bottom .podium-name{max-width:95px}
+.move-animation-active .player-roll{pointer-events:none;opacity:.45}
+#reactionNotice{display:none!important}
+@media(max-width:900px){
+  #game{height:auto;min-height:calc(100dvh - 65px);overflow:visible}
+  .chanda-table{height:auto;min-height:calc(100dvh - 80px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"top top" "left right" "center center" "bottom bottom";gap:7px}
+  .table-center{height:auto;gap:6px}
+  #board{width:min(92vw,68dvh);max-height:none}
+  .player-seat.at-left .player-podium,.player-seat.at-right .player-podium{max-width:none}
+  .player-seat.at-left .player-roll,.player-seat.at-right .player-roll{flex-basis:auto}
+  .player-seat.at-top .player-podium,.player-seat.at-bottom .player-podium{max-width:none}
+  body:has(#game:not(.hidden)){height:auto;min-height:100dvh;overflow:auto}
+}
+@media(prefers-reduced-motion:reduce){.player-podium,.reaction-bubble{animation:none!important}}
+
+
+/* compact fit for a non-scrolling desktop game viewport */
+.chanda-table{grid-template-rows:minmax(44px,auto) minmax(0,1fr) minmax(44px,auto)}
+#board{width:min(100%,calc(100dvh - 309px));max-height:calc(100dvh - 309px)}
+.game-control .notice{min-height:0;line-height:1.15}
+.player-podium .emoji-palette{position:absolute;z-index:20;left:50%;bottom:-38px;transform:translateX(-50%);width:max-content;max-width:100%;padding:4px;border:1px solid #d2b27577;border-radius:10px;background:#15251e;box-shadow:0 8px 20px #0008}
+
+
+/* Settings and equal player podiums */
+.settings-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:#050b08bb;backdrop-filter:blur(5px)}
+.settings-card{width:min(92vw,360px);padding:18px;border:1px solid #d2b27588;border-radius:18px;background:linear-gradient(145deg,#2b4236,#15251e);color:#f5e8cf;box-shadow:0 22px 70px #000a}
+.settings-card h2{margin:0;font-size:1.2rem}.settings-actions{display:grid;gap:10px;margin-top:16px}.settings-actions button{width:100%;text-align:left;padding:12px 14px}.settings-actions .settings-exit{background:linear-gradient(120deg,#8f3029,#c84c3e);color:#fff;border:1px solid #f2a49a}
+@media(min-width:901px){
+  .player-podium,.player-seat.at-top .player-podium,.player-seat.at-bottom .player-podium,.player-seat.at-left .player-podium,.player-seat.at-right .player-podium{width:168px;min-width:168px;max-width:168px;min-height:88px;padding:9px 10px}
+  .player-seat.at-left .player-roll,.player-seat.at-right .player-roll{flex-basis:100%}
+  .player-seat.at-left .podium-actions,.player-seat.at-right .podium-actions{flex-wrap:wrap}
+  .table-center{grid-template-columns:minmax(0,1fr) 194px;column-gap:18px}
+  .table-center>.game-control{max-width:194px;transform:translateX(7px)}
+}
+/* Stable desktop table: keep the board wide, with the blue player card immediately
+   to its right and the dice/control panel at the far right. */
+@media (min-width:901px){
+  #game{display:block!important;width:100%;height:calc(100dvh - 82px);min-height:0;overflow:hidden}
+  .chanda-table{
+    display:grid;width:100%;height:calc(100dvh - 96px);min-height:0;
+    grid-template-columns:minmax(145px,170px) minmax(0,1fr) minmax(145px,170px);
+    grid-template-rows:94px minmax(0,1fr) 94px;
+    grid-template-areas:". top ." "left center right" ". bottom .";
+    gap:5px 10px;align-items:center;justify-content:stretch;
+  }
+  .table-center{
+    display:grid;width:100%;height:100%;min-width:0;min-height:0;
+    grid-template-columns:minmax(0,min(58dvh,580px)) 164px 210px;
+    grid-template-rows:minmax(0,1fr);
+    grid-template-areas:"board sidecard control";
+    align-items:center;justify-content:center;justify-items:center;column-gap:10px;
+  }
+  .table-center>#board{
+    grid-area:board;display:grid!important;position:relative;
+    width:min(100%,calc(100dvh - 285px));height:auto;aspect-ratio:1;
+    max-width:100%;max-height:calc(100dvh - 285px);
+    min-width:0;align-self:center;justify-self:center;margin:0;
+    transform:translateY(-12px);
+  }
+  .table-center>.player-seat.at-right{grid-area:sidecard;display:flex;width:100%;min-width:0;}
+  .table-center>.player-seat.at-right .player-podium{width:100%;min-width:0;max-width:164px}
+  .table-center>.game-control{grid-area:control;display:block;width:100%;max-width:210px;min-width:0;margin:0!important;align-self:center}
+  .player-seat.at-top,.player-seat.at-bottom{min-height:90px}
+  .player-seat.at-top .player-podium,.player-seat.at-bottom .player-podium{min-height:72px}
+}
+@media (max-width:900px){
+  .table-center>.player-seat.at-right{display:flex;order:3;width:100%}
+  .table-center>#board{order:1}
+  .table-center>.game-control{order:2}
+}
+/* Avoid rebuilding expensive card animations on every movement frame. */
+.goti,.player-podium{backface-visibility:hidden}
+.stick{backface-visibility:visible;transform-style:preserve-3d}
+.stick.down{backface-visibility:visible;transform:rotateX(0deg);background:linear-gradient(90deg,#4a2d1c 0%,#95613a 28%,#bd8a57 52%,#704326 100%);border-color:#3d2416;box-shadow:inset 4px 0 7px #d4a16d66,inset -5px 0 8px #1d100a99,0 10px 13px #0007}
+.stick.down:before{background:linear-gradient(#b98758,#60391f)}
+.stick.down:after{background:#e1bd8c;box-shadow:0 15px #e1bd8c,0 30px #e1bd8c}
+
+
+
+/* GALAXY PRESENTATION PASS — intentionally leaves #board, .cell, .goti and .stick untouched. */
+:root{--bg:#080d24;--paper:rgba(17,25,58,.92);--ink:#f4f7ff;--muted:#b8c7ee;--line:#334b91;--accent:#287dff;--shadow:0 16px 42px #02061799}
+body{background-color:#080d24;background-image:radial-gradient(ellipse at 15% 18%,#243b83 0,transparent 34%),radial-gradient(ellipse at 86% 14%,#46216f 0,transparent 31%),radial-gradient(ellipse at 55% 100%,#102f69 0,transparent 43%),radial-gradient(#ffffffa8 .8px,transparent 1.2px),radial-gradient(#75caff99 1px,transparent 1.5px);background-size:auto,auto,auto,47px 47px,83px 83px;background-position:center,center,center,0 0,19px 31px;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+body:before{opacity:.16;background-image:radial-gradient(#bfe9ff 1px,transparent 1.5px),radial-gradient(#ffffff 1px,transparent 1.5px);background-size:61px 61px,109px 109px;background-position:8px 13px,37px 49px;animation:starDrift 55s linear infinite}
+.wrap{max-width:1500px}
+.top{border-bottom:1px solid #579bff55;background:linear-gradient(90deg,#101b43aa,#17204a55,#101b43aa);border-radius:16px;padding:12px 18px;margin-bottom:12px;box-shadow:0 8px 28px #02061766}
+.brand{color:#f4f8ff;text-shadow:0 0 12px #3b82f6,0 0 28px #2563eb;font-family:system-ui,sans-serif;letter-spacing:.04em}
+.sub{color:#b9c9f2}
+.panel{background:linear-gradient(145deg,#182653ed,#101936f2);border:1px solid #5278d6aa;box-shadow:0 14px 38px #02061788,inset 0 1px #ffffff14;border-radius:20px;color:#f4f7ff;backdrop-filter:blur(12px)}
+button{background:linear-gradient(135deg,#287dff,#5547dc);color:#fff;border:1px solid #8bbaff88;box-shadow:0 5px 16px #145bdb55, inset 0 1px #ffffff55;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 8px 22px #287dff66,inset 0 1px #ffffff66}
+button:active:not(:disabled){transform:translateY(0) scale(.98)}
+.secondary{background:linear-gradient(135deg,#202e60dd,#172448dd);color:#eaf2ff;border:1px solid #5c80d8aa;box-shadow:0 4px 14px #02061755}
+.primary{background:linear-gradient(120deg,#167dff,#6547ee);box-shadow:0 8px 22px #236dff66}
+.big{border-radius:18px}
+.hero-mark{background:radial-gradient(circle at 35% 25%,#b6f3ff,#438dff 42%,#5536c9 75%);box-shadow:0 0 24px #278dff99,0 0 55px #7445ff66;color:#fff;border:1px solid #b6e8ff}
+.welcome h1{color:#f4f8ff;text-shadow:0 0 14px #3b82f6,0 0 35px #7c3aed;letter-spacing:-.045em}
+.eyebrow{color:#8bdcff}
+.mode-card{background:linear-gradient(145deg,#1c3472f2,#171d49f5 60%,#31205e);border:1px solid #6aa7ff99;color:#f5f8ff;box-shadow:0 10px 28px #02061777,inset 0 1px #ffffff20;border-radius:20px}
+.mode-card:hover{box-shadow:0 14px 30px #246bff66,inset 0 1px #ffffff33}
+.mode-card small{color:#c2d4ff}
+.mode-icon{color:#65dcff;text-shadow:0 0 12px #299bff}
+.setup-screen select,.field input{background:#101a3b;color:#f4f7ff;border:1px solid #5278d6;border-radius:12px}
+.field input::placeholder{color:#8ea3d5}
+.seat,.score{background:linear-gradient(145deg,#1b2b5a,#121d40);border:1px solid #4569bb;color:#f3f6ff;box-shadow:inset 0 1px #ffffff12}
+.player-podium{background:linear-gradient(145deg,#192b5bF2,#101936F5 65%,#28205a);border:1px solid #6d91e8aa;color:#f5f8ff;box-shadow:0 9px 24px #02061799,inset 0 1px #ffffff24;border-radius:16px}
+.player-podium.current-turn{border-color:#54d9ff;box-shadow:0 0 0 2px #38bdf866,0 0 22px #278dff88,0 10px 24px #02061799}
+.player-number{background:linear-gradient(135deg,#36c8ff,#526bff);color:#07152f}
+.podium-status,.podium-stats{color:#c5d5ff}
+.player-roll{background:linear-gradient(120deg,#176dff,#6548e8);color:#fff;border:1px solid #9bc8ff88;box-shadow:0 4px 13px #155be866}
+.player-emoji,.emoji-palette button{background:#172852;border:1px solid #5278d6;color:#f5f8ff}
+.reaction-bubble{background:#e8f7ff;color:#13244d;border:1px solid #70caff;box-shadow:0 0 18px #38bdf899}
+.game-control{background:linear-gradient(145deg,#172653f2,#101936f5);border:1px solid #5484e8aa;box-shadow:0 12px 32px #02061799,inset 0 1px #ffffff20}
+.turnbanner{background:linear-gradient(100deg,#1a3976,#30246c);border:1px solid #5e9bff;color:#f5f8ff;box-shadow:inset 0 1px #ffffff20}
+.notice{color:#c5d5ff}
+.settings-overlay{background:#030817cc;backdrop-filter:blur(10px)}
+.settings-card{background:linear-gradient(145deg,#1c2e64,#111936);border:1px solid #5d8be8;color:#f5f8ff;box-shadow:0 22px 70px #000c,0 0 30px #2563eb44}
+.settings-actions .settings-exit{background:linear-gradient(120deg,#b92355,#e04469);border:1px solid #ff9ab0;color:#fff}
+.rules li{color:#c5d5ff}
+.footer{color:#9eb4e8}
+@media(max-width:900px){.top{padding:9px 12px}.panel{backdrop-filter:blur(8px)}}
+
+
+
+/* Updated selection feedback: remove the old gold highlight from colour choices. */
+.color-chip{background:#203a32!important;border:2px solid #668477!important;color:#f3f7f3!important;transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
+.color-chip.selected{background:#0b725d!important;border:3px solid #b9f3df!important;outline:3px solid #42c7a0!important;outline-offset:2px;box-shadow:0 0 0 5px #42c7a033,0 8px 20px #0005!important;transform:translateY(-2px) scale(1.035)}
+.color-chip.selected:after{content:"✓";display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:#e5fff4;color:#075c49;font:bold 13px system-ui;margin-left:4px}
+.dice{perspective:900px;transform-style:preserve-3d}
+.stick{transform-style:preserve-3d;backface-visibility:visible;will-change:transform}
+.dice.rolling .stick:nth-child(1){animation:stickRoll3D .95s cubic-bezier(.18,.72,.22,1)}
+.dice.rolling .stick:nth-child(2){animation:stickRoll3D .95s .07s cubic-bezier(.18,.72,.22,1)}
+.dice.rolling .stick:nth-child(3){animation:stickRoll3D .95s .14s cubic-bezier(.18,.72,.22,1)}
+.dice.rolling .stick:nth-child(4){animation:stickRoll3D .95s .21s cubic-bezier(.18,.72,.22,1)}
+@keyframes stickRoll3D{
+  0%{transform:translate3d(0,-42px,-35px) rotateX(0deg) rotateY(0deg) rotateZ(-35deg)}
+  18%{transform:translate3d(-8px,8px,25px) rotateX(150deg) rotateY(100deg) rotateZ(55deg)}
+  42%{transform:translate3d(7px,-12px,45px) rotateX(310deg) rotateY(230deg) rotateZ(-40deg)}
+  68%{transform:translate3d(-3px,5px,15px) rotateX(500deg) rotateY(390deg) rotateZ(25deg)}
+  100%{transform:translate3d(0,0,0) rotateX(720deg) rotateY(540deg) rotateZ(0deg)}
+}
+@media(prefers-reduced-motion:reduce){.dice.rolling .stick{animation-duration:.01ms!important}.color-chip{transition:none}}
+
+/* Galaxy selection controls: replace the old gold player/CPU choice buttons. */
+.choice-orb{background:linear-gradient(145deg,#173d79,#20265e)!important;border:1px solid #65baff!important;color:#eaf7ff!important;box-shadow:0 6px 18px #06163f99,inset 0 1px #ffffff25!important}
+.choice-orb:hover{border-color:#9cecff!important;box-shadow:0 0 0 2px #38bdf855,0 10px 22px #02061799!important}
+.choice-orb.selected{background:linear-gradient(145deg,#087fba,#3156d9)!important;border:2px solid #a6edff!important;color:#fff!important;box-shadow:0 0 0 3px #38bdf855,0 0 22px #249bff88!important;transform:translateY(-3px) scale(1.035)}
+.color-chip.selected{background:#0b668c!important;border-color:#a6edff!important;outline-color:#38bdf8!important;box-shadow:0 0 0 5px #38bdf833,0 8px 20px #0005!important}
+.color-chip.selected:after{background:#eafaff!important;color:#075985!important}
+/* Soft water-drop movement effect and flying capture token. */
+.capture-flight-token{position:fixed;z-index:9999;pointer-events:none;border-radius:50%;border:2px solid #fff9;box-shadow:0 5px 12px #0008,inset 0 2px 3px #fff9;display:flex;align-items:center;justify-content:center;color:#fff;font:900 9px system-ui;will-change:transform,opacity;transition:transform .62s cubic-bezier(.2,.72,.25,1),opacity .62s ease}
+
+
+/* CHANDA TABLETOP GAME REDESIGN — board grid and its cells/tokens/dice are intentionally untouched. */
+:root{
+  --bg:#101d19;--paper:#f6f0df;--ink:#1d3028;--muted:#68786d;--line:#d8cbb0;
+  --accent:#c45d3b;--shadow:0 18px 44px #06130f70;
+}
+body{
+  color:#f7f1e4;
+  background:
+    radial-gradient(ellipse at 50% -20%,#48664e 0,transparent 48%),
+    radial-gradient(ellipse at 0% 100%,#6a3e2c55 0,transparent 38%),
+    #101d19;
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+body:before{opacity:.08;background-image:radial-gradient(#f5e7c8 1px,transparent 1px);background-size:42px 42px}
+.wrap{max-width:1480px;padding:clamp(12px,2.4vw,30px)}
+.top{
+  border:1px solid #d9c49a55;border-radius:22px;padding:14px 20px;margin-bottom:18px;
+  background:linear-gradient(110deg,#1d352b,#294b39 58%,#3d4930);
+  box-shadow:0 12px 30px #0005;
+}
+.brand{font:900 clamp(1.8rem,4vw,2.55rem)/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:-.055em;color:#fff4d9;text-shadow:none}
+.brand span{color:#f2bd69;text-shadow:0 0 16px #e9a64d66}
+.sub{color:#c7d4c5}
+#home.panel,.panel:not(.game-control){
+  background:linear-gradient(145deg,#fff9e9,#eee3ca);
+  border:1px solid #d6c39e;color:#20362b;
+  box-shadow:0 20px 55px #0005,inset 0 1px #fff;
+  border-radius:26px;
+}
+.welcome{padding:clamp(24px,5vw,58px) 12px 32px}
+.hero-mark{
+  width:88px;height:88px;border-radius:27px;margin-bottom:18px;
+  background:linear-gradient(145deg,#f4c66f,#d97948 72%);color:#fff9e9;
+  border:4px solid #fff5dc;box-shadow:0 12px 28px #8c4e2b45;
+  font-size:2.9rem;
+}
+.welcome h1{font:950 clamp(3.5rem,10vw,6rem)/.95 ui-sans-serif,system-ui,sans-serif;color:#244b37;letter-spacing:-.075em;text-shadow:none}
+.welcome .sub{color:#68786d;font-size:1.05rem}
+.eyebrow{color:#b45c3c;letter-spacing:.2em}
+.field{color:#304638;font-weight:800;text-align:left}
+.field input,.setup-screen select{
+  background:#fffdf7;color:#21382d;border:1px solid #cbbb9b;border-radius:14px;
+  min-height:48px;box-shadow:inset 0 2px 4px #513b1b0b;
+}
+.field input:focus,.setup-screen select:focus{outline:3px solid #d9895b55;border-color:#c45d3b}
+.field input::placeholder{color:#9b9b87}
+button{
+  background:linear-gradient(135deg,#c45d3b,#dc8050);color:#fffaf0;
+  border:1px solid #efb08a;box-shadow:0 6px 15px #9c4e3033;
+  border-radius:14px;font-weight:850;transition:transform .18s,filter .18s,box-shadow .18s;
+}
+button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 10px 22px #9c4e3040}
+button:active:not(:disabled){transform:translateY(0) scale(.985)}
+.secondary{background:#fffaf0;color:#385242;border:1px solid #cbbb9b;box-shadow:0 3px 9px #59472a12}
+.primary{background:linear-gradient(135deg,#c45d3b,#e18b51);box-shadow:0 10px 22px #b65b3c45}
+.big{min-height:58px;border-radius:17px;letter-spacing:.01em}
+.mode-heading h2,.setup-screen h2,.setup-screen h3{color:#233d30;font-weight:900;letter-spacing:-.035em}
+.mode-heading .eyebrow{color:#b45c3c}
+.mode-grid{gap:16px;margin-top:24px}
+.mode-card{
+  position:relative;overflow:hidden;min-height:175px;padding:23px;border-radius:22px;
+  background:linear-gradient(145deg,#315b43,#1f4535 72%);color:#fff7e6;
+  border:1px solid #729477;box-shadow:0 12px 26px #183a2b24,inset 0 1px #ffffff25;
+}
+.mode-card:after{content:"";position:absolute;width:130px;height:130px;border:1px solid #ffffff20;border-radius:50%;right:-38px;bottom:-62px;box-shadow:0 0 0 15px #ffffff08,0 0 0 30px #ffffff06}
+.mode-card:hover{transform:translateY(-5px);box-shadow:0 18px 32px #183a2b42}
+.mode-card small{color:#d7e2cf;font-size:.92rem}
+.mode-icon{color:#f4c66f;font-size:2rem;text-shadow:none}
+.howto{background:#fffdf5;border:1px solid #d9c9a8;border-radius:18px;color:#2d4234;box-shadow:0 8px 20px #6a4c2414;padding:13px 16px}
+.howto summary,.rules summary{color:#31533d;font-weight:900}
+.howto li,.rules li{color:#617366}
+.setup-screen{color:#253e30}
+.setup-screen .sub,.setup-screen p{color:#68786d}
+.seat,.score{
+  background:linear-gradient(145deg,#fffdf5,#eee5d2);border:1px solid #d6c6a7;
+  color:#263e31;box-shadow:0 5px 14px #513b1b10;border-radius:16px;
+}
+.player-podium{
+  background:linear-gradient(145deg,#fff6df,#eadfc8 75%,#e3d2b3);
+  border:1px solid #c9b58e;color:#253e30;box-shadow:0 10px 24px #0003,inset 0 1px #fff;
+}
+.player-podium.current-turn{border-color:#d97948;box-shadow:0 0 0 3px #e48a5b55,0 12px 28px #0004}
+.player-number{background:linear-gradient(135deg,#c45d3b,#e29a5c);color:white}
+.podium-status,.podium-stats{color:#647467}
+.player-roll{background:linear-gradient(135deg,#315b43,#47764f);border-color:#8cad85;color:#fff}
+.player-emoji,.emoji-palette button{background:#f8f0dd;border:1px solid #cbbb9b;color:#334b3a}
+.game-control{background:linear-gradient(145deg,#f8f0dd,#e8ddc5);border:1px solid #cbbb9b;color:#263e31;box-shadow:0 12px 30px #0004;border-radius:20px}
+.game-control .sub,.game-control .notice{color:#66766a}
+.turnbanner{background:linear-gradient(100deg,#315b43,#47764f);border:1px solid #83a37b;color:#fff9e9;box-shadow:inset 0 1px #ffffff22;border-radius:14px}
+.notice{color:#68786d}
+.settings-overlay{background:#07130edb;backdrop-filter:blur(9px)}
+.settings-card{background:linear-gradient(145deg,#fff8e8,#e9dfca);border:1px solid #d6c39e;color:#263e31;box-shadow:0 24px 70px #0009}
+.settings-actions .settings-exit{background:linear-gradient(120deg,#a93836,#d45b4d);border-color:#e99a84;color:#fff}
+.footer{color:#aebcae}
+#home .notice{color:#a34e35}
+@media(max-width:780px){
+  .top{padding:11px 13px;border-radius:17px}
+  #home.panel{border-radius:21px}
+  .welcome{padding:28px 6px 20px}
+  .mode-card{min-height:145px;padding:18px}
+  .howto{width:100%;text-align:left}
+}
+@media(prefers-reduced-motion:reduce){button,.mode-card{transition:none}}
+
+
+/* Trilingual How to Play panel */
+.howto-content{max-width:100%;max-height:65vh;overflow:auto;padding:8px 2px 4px}
+.howto-content h3{margin:16px 0 8px;font-size:1rem;color:var(--ink)}
+.howto-table-wrap{width:100%;overflow-x:auto;margin-bottom:14px}
+.howto-table{width:100%;border-collapse:collapse;font-size:.86rem;line-height:1.5;min-width:560px}
+.howto-table th,.howto-table td{border:1px solid var(--line);padding:9px;vertical-align:top;text-align:left}
+.howto-table th{font-weight:800;background:#d9bd8a22}
+.howto-content .sub{margin-top:8px}
+@media(max-width:780px){.howto{max-width:none;width:100%}.howto-content{max-height:60vh}.howto-table{font-size:.82rem}}
+
+/* Dark mode: deeper evergreen surfaces while preserving the tabletop board geometry. */
+[data-theme="dark"] body{background:radial-gradient(ellipse at 50% -12%,#263b35 0%,#101a17 48%,#080e0c 100%);color:#f2eadb}
+[data-theme="dark"] .panel{background:linear-gradient(145deg,#1b2924f5,#111b17f8);border-color:#526458;box-shadow:0 20px 55px #0009,inset 0 1px #ffffff0c}
+[data-theme="dark"] .welcome{background:radial-gradient(ellipse at 50% 42%,#263b32 0%,#17271f 45%,#0d1712 100%)}
+[data-theme="dark"] .mode-card,[data-theme="dark"] .choice-orb{background:linear-gradient(145deg,#263a31,#121f19);border-color:#63765f;color:#f3e7d0}
+[data-theme="dark"] .mode-card small{color:#c2c9bb}
+[data-theme="dark"] .field input,[data-theme="dark"] .setup-screen select{background:#0e1713;color:#f5ead8;border-color:#687967}
+[data-theme="dark"] .secondary{background:#1a2a22;color:#f4ead8;border-color:#687967}
+[data-theme="dark"] .howto{background:#101c16;border-color:#77886a;color:#f4ead8}
+[data-theme="dark"] .howto ul{color:#d8d4c5}
+[data-theme="dark"] .howto-table th{background:#35483b;color:#f7ecd9}
+[data-theme="dark"] .howto-table td{background:#17241d;color:#e8e0d0}
+[data-theme="dark"] .turnbanner{background:linear-gradient(110deg,#1e382b,#13251c);border-color:#748566;color:#f3e4c7}
+[data-theme="dark"] .score{background:linear-gradient(145deg,#25382d,#14231b);border-color:#63765f}
+[data-theme="dark"] .score p{color:#c7cbbb}
+[data-theme="dark"] .footer{color:#aeb9aa}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div><div class="brand">Chanda <span aria-hidden="true">✦</span></div><div class="sub">A Baghelkhand board-game room</div></div><div class="row"><button class="secondary small hidden" id="settingsBtn" aria-expanded="false">⚙ Settings</button><button class="secondary small" id="themeBtn">Dark mode</button></div></header>
+
+  <section class="panel" id="home">
+    <div id="welcomeScreen" class="welcome">
+      <div class="hero-mark">✦</div>
+      <p class="eyebrow">THE CLASSIC INDIAN BOARD GAME</p>
+      <h1>Chanda</h1>
+      <p class="sub">Roll the sticks. Make your move. Own the board.</p>
+      <label class="field">Your name<input id="nameInput" maxlength="18" placeholder="Enter your name" autocomplete="nickname"></label>
+      <label class="field">Language / भाषा<select id="languageSelect"><option value="en">English</option><option value="hi">हिन्दी</option><option value="bag">बघेली</option></select></label>
+      <button id="letsPlayBtn" class="primary big">Let’s Play <span>→</span></button>
+      <button id="musicBtn" class="secondary music-toggle" aria-pressed="false">♫ Music: Off</button><button id="soundBtn" class="secondary music-toggle" aria-pressed="true">Sound effects: On</button>
+    </div>
+    <div id="modeScreen" class="hidden">
+      <button class="secondary small backBtn" id="backWelcome">← Back</button>
+      <div class="mode-heading"><div><p class="eyebrow">CHOOSE YOUR EXPERIENCE</p><h2>How do you want to play?</h2></div><details class="howto"><summary>How to Play</summary>
+        <div class="howto-content">
+          <h3>1. Classic Game / सामान्य खेल</h3>
+          <div class="howto-table-wrap"><table class="howto-table"><thead><tr><th>बघेली (Bagheli)</th><th>हिन्दी (Hindi)</th><th>English</th></tr></thead><tbody>
+            <tr><td>खेल में अपन चारों गोटी के पहिले घर पहुँचावै के रहिथै। जउन खिलाड़ी अपन चारों गोटी घर पहुँचा देथै, उहै जीत जाथै।</td><td>खेल का लक्ष्य अपनी चारों गोटियों को घर पहुँचाना है। जो खिलाड़ी सबसे पहले अपनी चारों गोटियाँ घर पहुँचा देता है, वह जीतता है।</td><td>The goal is to bring all four of your tokens to Ghar. The first player to do so wins.</td></tr>
+            <tr><td>खेल मा चार रंग के खिलाड़ी रहिथैं — लाल, नीला, पीला अउ हरा।</td><td>खेल में चार रंगों के खिलाड़ी होते हैं — लाल, नीला, पीला और हरा।</td><td>There are four player colours: Red, Blue, Yellow and Green.</td></tr>
+            <tr><td>गोटी चिता से चलके बाहरी रास्ता मा घड़ी के काँटा के दिशा मा आगे बढ़थे।</td><td>गोटी चिता से शुरू होकर बाहरी रास्ते पर घड़ी की दिशा में आगे बढ़ती है।</td><td>A token starts at Chita and moves clockwise along the outer route.</td></tr>
+            <tr><td>चार लकड़ी के पासा/सींक फेंके मा 1, 2, 3, 4 या 8 चाल मिल सकत है।</td><td>चार लकड़ी की सींक फेंकने पर 1, 2, 3, 4 या 8 चाल मिल सकती हैं।</td><td>Throw the four wooden sticks to get a move value of 1, 2, 3, 4 or 8.</td></tr>
+            <tr><td>4 या 8 आवै पर फेर से चाल मिलथे।</td><td>4 या 8 आने पर एक अतिरिक्त चाल मिलती है।</td><td>Rolling a 4 or 8 gives you an extra turn.</td></tr>
+            <tr><td>दुश्मन के अकेली या तीन गोटी के समूह के ऊपर पहुँचके ओला मार सकथौ। मारे गे गोटी अपन चिता मा लौट जाथै। मारै पर फेर से चाल मिलथे अउ Tod मिलथे।</td><td>प्रतिद्वंद्वी की एक या तीन गोटियों के समूह पर पहुँचकर उन्हें पकड़ा जा सकता है। पकड़ी गई गोटियाँ अपनी चिता पर लौटती हैं। पकड़ने पर अतिरिक्त चाल और Tod मिलता है।</td><td>You can capture an opponent's single token or a group of three. Captured tokens return to their Chita. A capture grants an extra turn and Tod.</td></tr>
+            <tr><td>दो या चार गोटी के समूह सुरक्षित रहिथैं। एक या तीन गोटी के समूह पकड़े जा सकथैं।</td><td>दो या चार गोटियों का समूह सुरक्षित रहता है। एक या तीन गोटियों का समूह पकड़ा जा सकता है।</td><td>Groups of two or four tokens are safe. Groups of one or three can be captured.</td></tr>
+            <tr><td>Tod मिले बिना गोटी भीतरी रास्ता मा नईं जा सकै। Ghar पहुँचै बर सही/पूरा अंक चाही।</td><td>Tod मिले बिना गोटी भीतरी रास्ते में प्रवेश नहीं कर सकती। Ghar पहुँचने के लिए सटीक चाल चाहिए।</td><td>A token needs Tod to enter the inner route. An exact count is required to reach Ghar.</td></tr>
+          </tbody></table></div>
+          <h3>2. Jodi jodant / सामूहिक खेल / Team Play — Extra Rules</h3>
+          <div class="howto-table-wrap"><table class="howto-table"><thead><tr><th>बघेली (Bagheli)</th><th>हिन्दी (Hindi)</th><th>English</th></tr></thead><tbody>
+            <tr><td>टीम मा लाल के जोड़ी पीला अउ नीला के जोड़ी हरा रहिथै।</td><td>टीम में लाल की जोड़ी पीले से और नीले की जोड़ी हरे से होती है।</td><td>Red is partnered with Yellow, and Blue is partnered with Green.</td></tr>
+            <tr><td>चारों खिलाड़ी के एक-एक पहिली बारी पूरा होय के बाद अपन जोड़ीदार के गोटी भी चला सकथौ।</td><td>चारों खिलाड़ियों की पहली बारी पूरी होने के बाद आप अपने साथी की गोटी भी चला सकते हैं।</td><td>After every player has completed their first turn, you can also move your partner's tokens.</td></tr>
+            <tr><td>अपन जोड़ीदार के गोटी के नईं मार सकथौ।</td><td>आप अपने साथी की गोटी को नहीं पकड़ सकते।</td><td>You cannot capture your partner's tokens.</td></tr>
+            <tr><td>बाकी चाल, Tod, सुरक्षित समूह अउ Ghar पहुँचै के नियम Classic जइसन रहिहैं। दुनों जोड़ीदार के आठों गोटी Ghar पहुँचै पर टीम जीत जाथै।</td><td>बाकी चाल, Tod, सुरक्षित समूह और Ghar पहुँचने के नियम Classic जैसे ही रहते हैं। दोनों साथियों की कुल आठों गोटियाँ Ghar पहुँचने पर टीम जीतती है।</td><td>All other movement, Tod, safe-stack and Ghar rules remain the same as Classic. The team wins when all eight partner tokens reach Ghar.</td></tr>
+          </tbody></table></div>
+          <h3>3. शब्दावली / Glossary</h3>
+          <div class="howto-table-wrap"><table class="howto-table"><thead><tr><th>बघेली (Bagheli)</th><th>हिन्दी (Hindi)</th><th>English</th></tr></thead><tbody>
+            <tr><td>Chita</td><td>शुरुआती खाना</td><td>Starting Square</td></tr>
+            <tr><td>Goti</td><td>गोटी</td><td>Token</td></tr>
+            <tr><td>Tod</td><td>Tod</td><td>Opener</td></tr>
+            <tr><td>Pikna</td><td>Pikna</td><td>Crowned</td></tr>
+            <tr><td>Jodi jodant</td><td>सामूहिक खेल</td><td>Team Play</td></tr>
+            <tr><td>Ghar</td><td>घर</td><td>Home / Finish</td></tr>
+          </tbody></table></div>
+          <p class="sub">Note: Chita is the starting square; Ghar is the final destination.</p>
+        </div>
+      </details></div>
+      <div class="mode-grid">
+        <button class="mode-card" id="showOnline"><span class="mode-icon">◎</span><b>Play Online</b><small>Find a random player</small></button>
+        <button class="mode-card" id="showComputer"><span class="mode-icon">♟</span><b>Group Play</b><small>Classic or Team Play</small></button>
+        <button class="mode-card" id="showRoom"><span class="mode-icon">⌂</span><b>Play in a Room</b><small>Create or join a room</small></button>
+      </div>
+    </div>
+    <div id="groupChoiceScreen" class="hidden setup-screen">
+      <button class="secondary small backBtn" data-back="modeScreen">← Back</button><h2>Group Play</h2>
+      <div class="mode-grid">
+        <button class="mode-card" id="chooseClassic"><span class="mode-icon">♟</span><b>Classic Game</b><small>Play with your own colour</small></button>
+        <button class="mode-card" id="chooseTeam"><span class="mode-icon">♟♟</span><b>Team Play / जोड़ी जोड़ंत</b><small>Play with your partner</small></button>
+      </div>
+    </div>
+    <div id="onlineScreen" class="hidden setup-screen">
+      <button class="secondary small backBtn" data-back="modeScreen">← Back</button><h2>Play Online</h2>
+      <p class="sub">Quick match with one random player.</p>
+      <button id="randomBtn" class="primary">Find Random Player</button>
+    </div>
+    <div id="computerScreen" class="hidden setup-screen">
+      <button class="secondary small backBtn" data-back="groupChoiceScreen">← Back</button><h2 id="groupSetupTitle">Classic Game</h2>
+      <label class="field">Players in this game<select id="computerTotal"><option value="2">2 players</option><option value="3">3 players</option><option value="4" selected>4 players</option></select></label>
+      <label class="field">Computer opponents<select id="computerCount"><option value="0">0 computers</option><option value="1">1 computer</option><option value="2">2 computers</option><option value="3" selected>3 computers</option></select></label>
+      <div id="colorPicker" class="color-picker" aria-label="Choose colours for all human players"></div>
+      <p class="sub" id="computerHint">You + 3 computer opponents</p>
+      <button id="computerBtn" class="primary">Start Game</button>
+    </div>
+    <div id="roomScreen" class="hidden setup-screen">
+      <button class="secondary small backBtn" data-back="modeScreen">← Back</button><h2>Play in a Room</h2>
+      <label class="field">Players in room<select id="roomPlayers"><option value="2">2 players</option><option value="3">3 players</option><option value="4" selected>4 players</option></select></label>
+      <div class="mode-grid room-grid">
+        <button class="mode-card" id="createBtn"><span class="mode-icon">＋</span><b>Create Room</b><small>Invite your friends</small></button>
+        <div class="mode-card join-card"><b>Join Room</b><label class="field">Room code<input id="roomInput" maxlength="4" placeholder="ABCD" autocapitalize="characters"></label><button id="joinBtn">Join Room</button></div>
+      </div>
+    </div>
+    <div class="notice" id="homeNotice" role="status"></div>
+  </section>
+
+  <section class="panel hidden" id="lobby">
+    <div class="row" style="justify-content:space-between"><div><h2 style="margin:0">Room <span id="roomCodeLabel"></span></h2><div class="sub">Share the code or invitation link.</div></div><div class="actions"><button class="secondary small" id="copyBtn">Copy invite link</button><button class="secondary small" id="leaveBtn">Leave</button></div></div>
+    <div class="seats" id="lobbySeats"></div>
+    <label class="row" style="margin:8px 0"><input type="checkbox" id="computerFill"> Fill empty seats with computer players (host only)</label>
+    <div class="row"><button id="startBtn">Start game</button><span class="sub" id="hostHint"></span></div>
+    <div class="notice" id="lobbyNotice" role="status"></div>
+  </section>
+
+  <section class="settings-overlay hidden" id="settingsOverlay" aria-label="Game settings">
+    <div class="settings-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="row" style="justify-content:space-between"><h2 id="settingsTitle">Game Settings</h2><button class="secondary small" id="closeSettings" aria-label="Close settings">✕</button></div>
+      <div class="settings-actions">
+        <button class="secondary" id="settingsSoundBtn">Sound effects: On</button>
+        <button class="secondary" id="settingsMusicBtn">♫ Music: Off</button>
+        <button class="secondary hidden" id="restartGameBtn">↻ Restart game</button>
+        <button class="settings-exit" id="exitGameBtn">Exit game</button>
+      </div>
+    </div>
+  </section>
+  <section class="hidden" id="game">
+    <div class="chanda-table">
+      <div class="player-seat at-top" id="playerSeat2"></div>
+      <div class="player-seat at-left" id="playerSeat1"></div>
+      <main class="table-center">
+        <div class="panel game-control">
+          <div class="turnbanner" id="turnBanner">Waiting for game…</div>
+          <div class="row dice-meta"><span id="turnTimer" class="sub">Turn timer: --</span><span id="rollResult" class="sub">No roll yet</span></div>
+          <div class="dice" id="dice" aria-label="Four wooden sticks"></div>
+          <div class="row game-control-actions"><button id="rematchBtn" class="hidden">Rematch</button></div>
+          <div class="notice" id="gameNotice" role="status"></div>
+        </div>
+        <div class="board" id="board" aria-label="Chanda board"></div>
+        <div class="player-seat at-right" id="playerSeat3"></div>
+      </main>
+      <div class="player-seat at-bottom" id="playerSeat0"></div>
+    </div>
+    <div id="reactionNotice" class="hidden" aria-live="polite"></div>
+  </section>
+
+  <div class="footer">Chanda · Rooms are held in server memory. If the server restarts, active rooms reset.</div>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const socket = io();
+  const screens=["welcomeScreen","modeScreen","onlineScreen","groupChoiceScreen","computerScreen","roomScreen"];
+  function showScreen(id){screens.forEach(x=>$(x).classList.toggle("hidden",x!==id));setNotice("homeNotice","");$("settingsBtn").classList.add("hidden");closeSettingsIfReady();}
+  function closeSettingsIfReady(){const panel=$("settingsOverlay");if(panel)panel.classList.add("hidden");}
+  let selectedGroupType="classic";
+  function updateComputerCount(){
+    const total=Number($("computerTotal").value),sel=$("computerCount"),old=Number(sel.value);
+    sel.innerHTML="";
+    for(let n=0;n<total;n++){const o=document.createElement("option");o.value=String(n);o.textContent=`${n} computer${n===1?"":"s"}`;sel.appendChild(o);}
+    sel.value=String(Math.min(old,total-1));
+    const humanCount=total-Number(sel.value);
+    selectedColorIndexes=selectedColorIndexes.filter(i=>i>=0&&i<4).slice(0,humanCount);
+    for(let i=0;selectedColorIndexes.length<humanCount&&i<4;i++)if(!selectedColorIndexes.includes(i))selectedColorIndexes.push(i);
+    if(typeof renderColorPicker==="function")renderColorPicker();
+    updateComputerHint();
+  }
+  function updateComputerHint(){
+    const total=Number($("computerTotal").value),computers=Number($("computerCount").value),humans=total-computers;
+    $("computerHint").textContent=`${humans} human player${humans===1?"":"s"} on this device + ${computers} computer${computers===1?"":"s"}. Choose ${humans} different colour${humans===1?"":"s"}.`;
+    $("computerBtn").disabled=selectedColorIndexes.length!==humans;
+  }
+
+  // Floating choice chips: retain native selects for accessibility and game logic,
+  // but present them as animated, tappable game-style options.
+  function floatChoices(selectId, title) {
+    const select=$(selectId); if(!select || select.dataset.floating==="1") return;
+    select.dataset.floating="1";
+    const holder=document.createElement("div");holder.className="floating-choice-wrap";
+    const heading=document.createElement("div");heading.className="floating-choice-title";heading.textContent=title;
+    const chips=document.createElement("div");chips.className="floating-choices";
+    holder.append(heading,chips);select.insertAdjacentElement("afterend",holder);select.classList.add("native-choice-hidden");
+    const paint=()=>{
+      chips.innerHTML="";
+      [...select.options].forEach((opt,i)=>{
+        const b=document.createElement("button");b.type="button";b.className="choice-orb"+(opt.value===select.value?" selected":"");
+        b.textContent=opt.textContent.replace(" players","P").replace(" computer"," CPU").replace(" computers"," CPU");
+        b.addEventListener("click",()=>{select.value=opt.value;select.dispatchEvent(new Event("change",{bubbles:true}));paint();});
+        chips.appendChild(b);
+      });
+    };
+    paint();
+    new MutationObserver(paint).observe(select,{childList:true});
+  }
+  floatChoices("computerTotal","Choose players");
+  floatChoices("computerCount","Choose computer opponents");
+  floatChoices("roomPlayers","Choose room size");
+
+  let musicOn=false,soundOn=true,audioCtx=null,musicTimer=null,musicStep=0;
+  function musicTick(){if(!musicOn)return;audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();const notes=[392,494,587,494,440,523,659,523];const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type="sine";osc.frequency.value=notes[musicStep++%notes.length];gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.035,audioCtx.currentTime+.04);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.28);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.3);}
+  function syncAudioButtons(){
+    ["musicBtn","settingsMusicBtn"].forEach(id=>{const b=$(id);if(b){b.textContent=musicOn?"♫ Music: On":"♫ Music: Off";b.setAttribute("aria-pressed",String(musicOn));}});
+    ["soundBtn","settingsSoundBtn"].forEach(id=>{const b=$(id);if(b){b.textContent=`Sound effects: ${soundOn?"On":"Off"}`;b.setAttribute("aria-pressed",String(soundOn));}});
+  }
+  function toggleMusic(){musicOn=!musicOn;if(musicOn){musicTick();musicTimer=setInterval(musicTick,520);}else clearInterval(musicTimer);syncAudioButtons();}
+
+  const COLORS = [
+    {name:"Laal", color:"#c9473d"}, {name:"Hara",color:"#39865b"},
+    {name:"Peela",color:"#d6a629"}, {name:"Neela",color:"#3976b9"}
+  ];
+  // Declare selection state before rendering the colour picker. Otherwise the
+  // first render reads the let-binding in its temporal dead zone and stops the
+  // entire client script before the Let's Play click handler is attached.
+  let selectedColorIndexes = [0,1,2,3];
+  function renderColorPicker(){
+    const box=$("colorPicker");if(!box)return;box.innerHTML="";
+    const total=Number($("computerTotal").value||4),humans=total-Number($("computerCount").value||0);
+    COLORS.forEach((c,i)=>{
+      const b=document.createElement("button");b.type="button";
+      b.className="color-chip"+(selectedColorIndexes.includes(i)?" selected":"");
+      b.innerHTML=`<i style="background:${c.color}"></i>${c.name}`;
+      b.setAttribute("aria-pressed",String(selectedColorIndexes.includes(i)));
+      b.addEventListener("click",()=>{
+        if(selectedGroupType==="team"){
+          const partner=({0:2,2:0,1:3,3:1})[i];
+          selectedColorIndexes=[i,partner];
+          $("computerTotal").value="4";
+          const cpu=$("computerCount"); if(!["2"].includes(cpu.value)){cpu.value="2";}
+        } else {
+          if(selectedColorIndexes.includes(i)) selectedColorIndexes=selectedColorIndexes.filter(x=>x!==i);
+          else if(selectedColorIndexes.length<humans) selectedColorIndexes.push(i);
+          else { $("computerHint").textContent=`You need exactly ${humans} different colours. Deselect one first.`;return; }
+        }
+        renderColorPicker();updateComputerHint();
+      });
+      box.appendChild(b);
+    });
+  }
+  renderColorPicker();
+  const languageNames={en:{lets:"Let’s Play",how:"How to Play"},hi:{lets:"चलिए खेलें",how:"खेलने का तरीका"},bag:{lets:"Let's Play",how:"How to Play"}};
+  $("languageSelect").addEventListener("change",()=>{const t=languageNames[$("languageSelect").value]||languageNames.en;$("letsPlayBtn").innerHTML=`${t.lets} <span>→</span>`;document.querySelector(".howto summary").textContent=t.how;});
+  let roomState = null, myToken = localStorage.getItem("chanda-token") || "";
+  let myRoom = localStorage.getItem("chanda-room") || "";
+  let mySeat = Number(localStorage.getItem("chanda-seat") || -1);
+  let lastStateText = "", timerInterval = null;
+  const coords = (r,c) => `${r},${c}`;
+  const rotate = (p,n) => { let [r,c]=p; for(let i=0;i<n;i++) [r,c]=[c,4-r]; return [r,c]; };
+  const baseOuter = [[4,2],[4,3],[4,4],[3,4],[2,4],[1,4],[0,4],[0,3],[0,2],[0,1],[0,0],[1,0],[2,0],[3,0],[4,0],[4,1]];
+  // Keep in sync with game.js: approved inner route; do not reverse this order.
+  const baseInner = [[3,1],[2,1],[1,1],[1,2],[1,3],[2,3],[3,3],[3,2]];
+  const routes = COLORS.map((_,i)=>{const turns=i;return {outer:baseOuter.map(p=>rotate(p,turns)),inner:baseInner.map(p=>rotate(p,turns)),chita:rotate(baseOuter[0],turns)};});
+  const center = [2,2];
+  function routePosition(playerIndex, progress) {
+    if (progress <= 0) return routes[playerIndex].chita;
+    if (progress <= 15) return routes[playerIndex].outer[progress];
+    if (progress <= 23) return routes[playerIndex].inner[progress-16];
+    return center;
+  }
+  function isChita(r,c) { return routes.some(x=>x.chita[0]===r&&x.chita[1]===c); }
+  function isLocalSeat(i){return !!roomState?.seats?.[i]?.local;}
+  function legalForCell(r,c) {
+    if (moveAnimationBusy) return false;
+    if (!roomState?.game || roomState.game.pendingRoll == null) return false;
+    const g=roomState.game, p=g.players[mySeat];
+    if (!p || g.turn!==mySeat || p.computer) return false;
+    return (g.legalMoves || []).some(move => {
+      const ownerIndex=g.teamMode?move.ownerIndex:mySeat, gi=g.teamMode?move.gotiIndex:move;
+      const owner=g.players[ownerIndex], prog=owner.goti[gi], roll=g.pendingRoll;
+      let next=prog+roll;
+      if(!owner.tod && next>15) next=next%16;
+      if(owner.tod && next>24) return false;
+      const pos=routePosition(ownerIndex,next);
+      return pos[0]===r&&pos[1]===c;
+    });
+  }
+  function renderBoard() {
+    const board=$("board"); board.innerHTML="";
+    const g=roomState?.game;
+    for(let r=0;r<5;r++) for(let c=0;c<5;c++) {
+      const cell=document.createElement("div"); cell.className="cell"; cell.dataset.row=String(r); cell.dataset.col=String(c);
+      const isCenter=r===2&&c===2, chitaIndex=routes.findIndex(x=>x.chita[0]===r&&x.chita[1]===c);
+      const outer=(r===0||r===4||c===0||c===4);
+      const inner=(r>=1&&r<=3&&c>=1&&c<=3&&!isCenter);
+      if(!outer&&!inner&&!isCenter) cell.classList.add("blank");
+      if(inner) cell.classList.add("inner");
+      if(isCenter) {cell.classList.add("center");cell.innerHTML='<span>GHAR</span><span style="font-size:1.4em">⌂</span>';}
+      if(chitaIndex>=0) {const seatActive=!g||g.players?.[chitaIndex]?.active!==false;cell.classList.add("chita");cell.style.setProperty("--pc",COLORS[chitaIndex].color);cell.setAttribute("aria-label",seatActive?`${COLORS[chitaIndex].name} safe box`:`Empty ${COLORS[chitaIndex].name} safe box`);const nameTag=document.createElement("span");nameTag.className="chita-name";nameTag.textContent=seatActive?(g?.players?.[chitaIndex]?.name||COLORS[chitaIndex].name):COLORS[chitaIndex].name;cell.appendChild(nameTag);}
+      if(g) {
+        const occupants=[];
+        g.players.forEach((p,pi)=>{if(p.active===false)return;p.goti.forEach((progress,gi)=>{
+          const pos=routePosition(pi,progress);
+          if(pos[0]===r&&pos[1]===c && (progress!==0 || chitaIndex===pi)) occupants.push({pi,gi,progress});
+        });});
+        if(occupants.length) {
+          const stack=document.createElement("div");stack.className="goti-stack";
+          occupants.forEach(o=>{const piece=document.createElement("button");piece.className="goti"+(o.pi===mySeat?" own":"");piece.style.background=COLORS[o.pi].color;piece.title=`${COLORS[o.pi].name} goti ${o.gi+1}`;piece.textContent=String(o.gi+1);piece.style.padding="0";piece.style.border="2px solid #fff8";piece.style.minWidth="clamp(11px,2.6vw,19px)";piece.style.minHeight="clamp(11px,2.6vw,19px)";const canMove=o.pi===mySeat || (g.teamMode && g.teamControlEnabled && o.pi===(mySeat===0?2:mySeat===2?0:mySeat===1?3:1));const isLegal=(g.legalMoves||[]).some(m=>g.teamMode?(m.ownerIndex===o.pi&&m.gotiIndex===o.gi):(o.pi===mySeat&&m===o.gi));if(canMove&&g.turn===mySeat&&g.pendingRoll!==null&&isLegal){piece.classList.add("movable");piece.setAttribute("aria-label",`Move ${COLORS[o.pi].name} goti ${o.gi+1}`);piece.addEventListener("click",e=>{e.stopPropagation();playPickSound();socket.emit("move",g.teamMode?{ownerIndex:o.pi,gotiIndex:o.gi}:{gotiIndex:o.gi});});}stack.appendChild(piece);});
+          cell.appendChild(stack);
+        }
+      }
+      if(g && g.turn===mySeat && legalForCell(r,c)) {
+        cell.classList.add("legal");
+        cell.setAttribute("role","button");cell.setAttribute("tabindex","0");cell.setAttribute("aria-label","Move a goti here");
+        cell.addEventListener("click",()=>moveAt(r,c));
+        cell.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();moveAt(r,c);}});
+      }
+      board.appendChild(cell);
+    }
+  }
+  function moveAt(r,c) {
+    const g=roomState?.game, p=g?.players[mySeat]; if(!p) return;
+    const roll=g.pendingRoll;
+    const candidates=(g.legalMoves||[]).filter(move=>{
+      const ownerIndex=g.teamMode?move.ownerIndex:mySeat, gi=g.teamMode?move.gotiIndex:move, owner=g.players[ownerIndex];
+      let n=owner.goti[gi]+roll;if(!owner.tod&&n>15)n=n%16;
+      if(owner.tod&&n>24)return false;
+      const pos=routePosition(ownerIndex,n);return pos[0]===r&&pos[1]===c;
+    });
+    if(candidates.length===1){const m=candidates[0];socket.emit("move",g.teamMode?{ownerIndex:m.ownerIndex,gotiIndex:m.gotiIndex}:{gotiIndex:m});}
+    else if(candidates.length>1) setNotice("gameNotice","Tap the blinking goti you want to move.");
+  }
+  function renderDice(roll) {
+    const dice=$("dice");dice.innerHTML="";
+    for(let i=0;i<4;i++){const s=document.createElement("div");s.className="stick"+(roll?.sticks?.[i]==="ulta"?" down":" seedha");s.title=roll?.sticks?.[i]==="seedha"?"Flat white side":"Curved brown side";s.setAttribute("aria-label",s.title);dice.appendChild(s);}
+    $("rollResult").textContent=roll?`Result: ${roll.value} (${roll.sticks.filter(x=>x==="seedha").length} seedha)`:"No roll yet";
+  }
+  function renderScores() {
+    const g=roomState.game;
+    const activePlayers=g.players.filter(p=>p.active!==false);
+    const onlineMode=activePlayers.length>1 && activePlayers.every(p=>!p.computer);
+    const icons=["🔴","🟢","🟡","🔵"];
+    for(let i=0;i<4;i++){
+      const host=$(`playerSeat${i}`);
+      if(!host)continue;
+      host.innerHTML="";
+      const p=g.players[i];
+      if(!p || p.active===false)continue;
+      const card=document.createElement("div");
+      card.className="player-podium"+(i===g.turn?" current-turn":"");
+      const connected=roomState.seats[i]?.connected;
+      const status=p.computer?"COMPUTER":connected?"ONLINE":"OFFLINE";
+      const ghar=p.goti.filter(n=>n===24).length;
+      card.innerHTML=`
+        <div class="podium-head">
+          <span class="player-number">P${i+1}</span>
+          <span class="dot" style="background:${COLORS[i].color}"></span>
+          <span class="podium-name">${escapeHtml(p.name)}</span>
+          <span class="podium-status">${status}</span>
+        </div>
+        <div class="podium-stats">Ghar ${ghar}/4 · Tod ${p.tod?"Yes":"No"} · Capture ${p.captures}</div>`;
+      const actions=document.createElement("div");
+      actions.className="podium-actions";
+      if(!p.computer){
+        const roll=document.createElement("button");
+        roll.type="button";
+        roll.className="player-roll";
+        roll.dataset.seat=String(i);
+        const canRoll=isLocalSeat(i) && i===g.turn && g.pendingRoll===null && !g.finished && !moveAnimationBusy;
+        roll.disabled=!canRoll;
+        roll.textContent=(i===g.turn && g.pendingRoll!==null)?"Choose goti":(canRoll?"Roll dice":(i===g.turn?"Wait for goti":"Roll"));
+        actions.appendChild(roll);
+      } else {
+        const auto=document.createElement("span");
+        auto.className="podium-status";
+        auto.textContent="Auto play";
+        actions.appendChild(auto);
+      }
+      if(onlineMode && !p.computer){
+        const emoji=document.createElement("button");
+        emoji.type="button";
+        emoji.className="player-emoji";
+        emoji.textContent="☺";
+        emoji.title="Send reaction";
+        emoji.disabled=!isLocalSeat(i);
+        emoji.dataset.emojiToggle=String(i);
+        actions.appendChild(emoji);
+        const palette=document.createElement("div");
+        palette.className="emoji-palette hidden";
+        palette.dataset.palette=String(i);
+        ["👏","😂","😮","❤️","🔥","🎉"].forEach(icon=>{
+          const b=document.createElement("button");
+          b.type="button";b.textContent=icon;b.dataset.reaction=icon;b.dataset.seat=String(i);
+          palette.appendChild(b);
+        });
+        card.appendChild(palette);
+      }
+      card.appendChild(actions);
+      if(roomState.reaction && roomState.reaction.seat===i){
+        const bubble=document.createElement("span");
+        bubble.className="reaction-bubble";
+        bubble.textContent=roomState.reaction.emoji;
+        card.appendChild(bubble);
+      }
+      host.appendChild(card);
+    }
+  }
+  const MOVE_STEP_MS=520;
+  let moveAnimationBusy=false;
+  let stateQueue=Promise.resolve();
+  function sleep(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
+  function getMoveAnimation(previous,next){
+    const before=previous?.game,after=next?.game;
+    if(!before||!after||before.finished)return null;
+    const turnOwner=before.turn;
+    const roll=Number(before.pendingRoll??after.lastRoll?.value??0);
+    if(!roll||roll>8)return null;
+    const possibleOwners=[turnOwner];
+    if(before.teamMode&&before.teamControlEnabled)possibleOwners.push(({0:2,2:0,1:3,3:1})[turnOwner]);
+    let candidate=null;
+    for(const pi of possibleOwners){
+      for(let gi=0;gi<4;gi++){
+        const from=before.players[pi].goti[gi],to=after.players[pi].goti[gi];
+        if(from!==to && to>from && to>0){
+          if(candidate)return null;
+          candidate={mover:pi,gotiIndex:gi,from,to};
+        }
+      }
+    }
+    if(!candidate)return null;
+    const oldPlayer=before.players[candidate.mover];
+    let cursor=candidate.from;const steps=[];
+    for(let n=0;n<roll;n++){
+      cursor++;
+      if(!oldPlayer.tod&&cursor>15)cursor=cursor%16;
+      steps.push(cursor);
+    }
+    if(steps.at(-1)!==candidate.to)return null;
+    return {...candidate,turnOwner,steps};
+  }
+  async function animateCapturedTokens(previous,next){
+    const before=previous?.game,after=next?.game;if(!before||!after)return false;
+    const board=$("board");let didAnimate=false;
+    for(let pi=0;pi<4;pi++){
+      const oldP=before.players[pi],newP=after.players[pi];if(!oldP||!newP)continue;
+      for(let gi=0;gi<4;gi++){
+        if(!(oldP.goti[gi]>0&&newP.goti[gi]===0))continue;
+        const [sr,sc]=routePosition(pi,oldP.goti[gi]);
+        const [tr,tc]=routes[pi].chita;
+        const sourceCell=board.querySelector(`[data-row="${sr}"][data-col="${sc}"]`);
+        const targetCell=board.querySelector(`[data-row="${tr}"][data-col="${tc}"]`);
+        const source=sourceCell?.querySelector(`.goti[title="${COLORS[pi].name} goti ${gi+1}"]`);
+        if(!source||!targetCell)continue;
+        const a=source.getBoundingClientRect(),b=targetCell.getBoundingClientRect();
+        const token=document.createElement("div");token.className="capture-flight-token";token.textContent=String(gi+1);token.style.background=COLORS[pi].color;
+        token.style.width=`${Math.max(15,a.width)}px`;token.style.height=`${Math.max(15,a.height)}px`;
+        token.style.left=`${a.left}px`;token.style.top=`${a.top}px`;document.body.appendChild(token);
+        source.style.opacity="0";void token.offsetWidth;
+        token.style.transform=`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) scale(.82)`;
+        token.style.opacity=".96";didAnimate=true;
+        await sleep(650);token.remove();source.style.opacity="";
+      }
+    }
+    return didAnimate;
+  }
+  async function animateMoveState(previous,next,move){
+    moveAnimationBusy=true;
+    // Keep captured tokens on the board until the moving token completes its route.
+    const frame=JSON.parse(JSON.stringify(previous));
+    document.body.classList.add("move-animation-active");
+    for(const progress of move.steps){
+      frame.game.players[move.mover].goti[move.gotiIndex]=progress;
+      roomState=frame;renderBoard();playStepSound();await sleep(MOVE_STEP_MS);
+    }
+    const captured=await animateCapturedTokens(previous,next);
+    if(captured)playCaptureSound();
+    roomState=next;moveAnimationBusy=false;
+    document.body.classList.remove("move-animation-active");render();
+  }
+  async function handleIncomingState(state){
+    const previous=roomState;
+    if(state.started && previous?.started){
+      const oldGame=previous.game,newGame=state.game;
+      const rolled=newGame?.pendingRoll!==null && newGame?.pendingRoll!==undefined &&
+        (oldGame?.pendingRoll===null || oldGame?.pendingRoll===undefined) &&
+        newGame?.lastRoll && JSON.stringify(oldGame?.lastRoll)!==JSON.stringify(newGame.lastRoll);
+      if(rolled)triggerDiceRoll();
+      const move=getMoveAnimation(previous,state);
+      if(move){await animateMoveState(previous,state,move);return;}
+      // Fallback for state changes without a uniquely identifiable moving token.
+      const captured=newGame?.players?.some((p,i)=>p.goti.some((v,j)=>v===0&&oldGame.players[i]?.goti[j]>0));
+      if(captured)playCaptureSound();
+    }
+    roomState=state;
+    if(!state.started){$("home").classList.add("hidden");$("lobby").classList.remove("hidden");}
+    render();
+  }
+  document.querySelector(".chanda-table").addEventListener("click",e=>{
+    const roll=e.target.closest(".player-roll");
+    if(roll){
+      const seat=Number(roll.dataset.seat);
+      if(!isLocalSeat(seat)||seat!==roomState?.game?.turn||roll.disabled||moveAnimationBusy)return;
+      const d=$("dice");d.classList.remove("rolling");void d.offsetWidth;d.classList.add("rolling");
+      playDiceSound();setTimeout(()=>d.classList.remove("rolling"),900);socket.emit("roll");return;
+    }
+    const toggle=e.target.closest("[data-emoji-toggle]");
+    if(toggle){
+      if(!isLocalSeat(Number(toggle.dataset.emojiToggle)))return;
+      const palette=document.querySelector(`[data-palette="${toggle.dataset.emojiToggle}"]`);
+      if(palette)palette.classList.toggle("hidden");
+      return;
+    }
+    const reaction=e.target.closest("[data-reaction]");
+    if(reaction){
+      if(!isLocalSeat(Number(reaction.dataset.seat)))return;
+      socket.emit("reaction",reaction.dataset.reaction);
+      const palette=reaction.closest(".emoji-palette");if(palette)palette.classList.add("hidden");
+    }
+  });
+  function renderLobby() {
+    $("roomCodeLabel").textContent=roomState.code;
+    const list=$("lobbySeats");list.innerHTML="";
+    roomState.seats.forEach((s,i)=>{
+      const el=document.createElement("div");el.className="seat";
+      el.innerHTML=`<span class="dot" style="background:${COLORS[i].color}"></span><div><b>${COLORS[i].name}</b><div class="sub">${s.name?escapeHtml(s.name):"Waiting for player"}${s.isHost?" · Host":""}${s.computer?" · Computer":""}</div><div class="sub"><span class="statusdot ${s.connected?"on":"off"}"></span>${s.connected?"Connected":s.computer?"Computer":"Empty / disconnected"}</div></div>`;
+      list.appendChild(el);
+    });
+    const mine=roomState.seats[mySeat];
+    const host=!!mine?.isHost;
+    $("startBtn").disabled=!host||roomState.seats.filter(s=>s.name).length<2||roomState.started;
+    $("computerFill").disabled=!host||roomState.started;
+    $("computerFill").checked=roomState.seats.some(s=>s.computer);
+    $("hostHint").textContent=host?"You are the host.":"Waiting for the host to start.";
+  }
+  function render() {
+    if(!roomState)return;
+    $("home").classList.add("hidden");
+    $("lobby").classList.toggle("hidden",roomState.started);
+    $("game").classList.toggle("hidden",!roomState.started);
+    renderLobby();
+    if(!roomState.started)return;
+    const g=roomState.game, p=g.players[g.turn];
+    if(isLocalSeat(g.turn)) mySeat=g.turn;
+    const mine=g.players[mySeat];
+    $("settingsBtn").classList.remove("hidden");
+    $("restartGameBtn").classList.toggle("hidden",!roomState.computerMode);
+    const myTurn=isLocalSeat(g.turn);
+    $("turnBanner").textContent=g.finished?`${g.players[g.winner].name} wins Chanda!`:myTurn?"Your turn — roll the dice":`${p.name}'s turn`;
+    $("rematchBtn").classList.toggle("hidden",!g.finished||!roomState.seats.some(seat=>seat.local&&seat.isHost));
+    $("gameNotice").textContent=g.lastAction||"";
+    renderDice(g.lastRoll);renderBoard();renderScores();
+    if(g.finished) $("turnTimer").textContent="Game over";
+    else if(roomState.turnDeadline) $("turnTimer").textContent="Turn timer: "+Math.max(0,Math.ceil((roomState.turnDeadline-Date.now())/1000))+"s";
+    else $("turnTimer").textContent="Turn timer: --";
+  }
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function setNotice(id,msg){$(id).textContent=msg||"";}
+  function enterRoom(code,tokenValue,seat) {
+    myRoom=code;myToken=tokenValue;mySeat=seat;
+    localStorage.setItem("chanda-room",code);localStorage.setItem("chanda-token",tokenValue);localStorage.setItem("chanda-seat",String(seat));
+    history.replaceState({}, "", `${location.pathname}?room=${code}`);
+  }
+  socket.on("connect",()=>{
+    const query=new URLSearchParams(location.search).get("room");
+    const code=query||myRoom;
+    if(code) socket.emit("join",{code,name:$("nameInput").value||"Player",token:myToken||undefined});
+  });
+  socket.on("identity",data=>enterRoom(data.room,data.token,data.seat));
+  socket.on("created",data=>enterRoom(data.code,data.token,data.seat));
+  socket.on("state",state=>{
+    stateQueue=stateQueue.then(()=>handleIncomingState(state)).catch(err=>{
+      console.error("Chanda state rendering error:",err);
+      moveAnimationBusy=false;document.body.classList.remove("move-animation-active");
+      roomState=state;render();
+    });
+  });
+  socket.on("error",data=>{const msg=data?.message||"Something went wrong.";setNotice("homeNotice",msg);setNotice("lobbyNotice",msg);setNotice("gameNotice",msg);});
+  socket.on("notice",data=>{setNotice("gameNotice",data.message);if(!$("home").classList.contains("hidden"))setNotice("homeNotice",data.message);});
+  socket.on("reaction",data=>{if(roomState){roomState.reaction=data;renderScores();}});
+  $("letsPlayBtn").addEventListener("click",()=>{getAudioContext();showScreen("modeScreen");});
+  $("musicBtn").addEventListener("click",toggleMusic);
+  $("backWelcome").addEventListener("click",()=>showScreen("welcomeScreen"));
+  $("showOnline").addEventListener("click",()=>showScreen("onlineScreen"));
+  $("showComputer").addEventListener("click",()=>showScreen("groupChoiceScreen"));
+  $("chooseClassic").addEventListener("click",()=>{selectedGroupType="classic";$("groupSetupTitle").textContent="Classic Game";$("computerTotal").disabled=false;$("computerCount").disabled=false;selectedColorIndexes=[0,1,2,3];showScreen("computerScreen");updateComputerCount();});
+  $("chooseTeam").addEventListener("click",()=>{selectedGroupType="team";$("groupSetupTitle").textContent="Team Play / जोड़ी जोड़ंत";$("computerTotal").value="4";$("computerTotal").disabled=true;$("computerCount").value="2";$("computerCount").disabled=true;selectedColorIndexes=[0,2];showScreen("computerScreen");renderColorPicker();updateComputerHint();$("computerHint").textContent="Choose one team: Laal + Peela or Neela + Hara. Two computers will fill the other team.";});
+  $("showRoom").addEventListener("click",()=>showScreen("roomScreen"));
+  document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>showScreen(b.dataset.back)));
+  $("computerTotal").addEventListener("change",updateComputerCount);
+  $("computerCount").addEventListener("change",()=>{
+    const total=Number($("computerTotal").value),humans=total-Number($("computerCount").value);
+    selectedColorIndexes=selectedColorIndexes.slice(0,humans);
+    for(let i=0;selectedColorIndexes.length<humans&&i<4;i++)if(!selectedColorIndexes.includes(i))selectedColorIndexes.push(i);
+    renderColorPicker();updateComputerHint();
+  });
+  $("createBtn").addEventListener("click",()=>{setNotice("homeNotice","Creating your room…");socket.emit("create",{name:$("nameInput").value,playerCount:Number($("roomPlayers").value)});});
+  $("randomBtn").addEventListener("click",()=>{setNotice("homeNotice","Finding another player…");socket.emit("play-random",{name:$("nameInput").value});});
+  $("computerBtn").addEventListener("click",()=>{
+    const total=Number($("computerTotal").value),computers=Number($("computerCount").value),humans=total-computers;
+    if(selectedColorIndexes.length!==humans){updateComputerHint();return;}
+    setNotice("homeNotice","Starting a game with computer players…");
+    socket.emit("play-computer",{name:$("nameInput").value,playerCount:total,computerCount:computers,colorIndexes:selectedColorIndexes.slice(),teamMode:selectedGroupType==="team"});
+  });
+  $("joinBtn").addEventListener("click",()=>{const code=$("roomInput").value.trim().toUpperCase();if(code.length!==4)return setNotice("homeNotice","Enter a four-letter room code.");socket.emit("join",{code,name:$("nameInput").value,token:myToken||undefined});});
+  $("copyBtn").addEventListener("click",async()=>{const url=`${location.origin}${location.pathname}?room=${roomState.code}`;try{await navigator.clipboard.writeText(url);setNotice("lobbyNotice","Invite link copied!");}catch{prompt("Copy this invite link:",url);}});
+  $("leaveBtn").addEventListener("click",()=>{roomState=null;myRoom="";myToken="";mySeat=-1;localStorage.removeItem("chanda-room");localStorage.removeItem("chanda-token");localStorage.removeItem("chanda-seat");location.href=location.pathname;});
+  $("startBtn").addEventListener("click",()=>socket.emit("start"));
+  $("computerFill").addEventListener("change",e=>socket.emit("fill-computers",e.target.checked));
+  function getAudioContext(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;audioCtx=audioCtx||new C();if(audioCtx.state==="suspended")audioCtx.resume().catch(()=>{});return audioCtx;}
+  function playDiceSound(){if(!soundOn)return;try{const c=getAudioContext();if(!c)return;const buffer=c.createBuffer(1,c.sampleRate*.22,c.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.exp(-i/(data.length*.28));const src=c.createBufferSource(),gain=c.createGain();src.buffer=buffer;gain.gain.value=.11;src.connect(gain);gain.connect(c.destination);src.start();[0,.11,.23].forEach((delay,i)=>{const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+delay;o.type="triangle";o.frequency.setValueAtTime([185,142,110][i],t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.035,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.08);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.09);});}catch{}}
+  function playCaptureSound(){
+    if(!soundOn)return;try{const c=getAudioContext();if(!c)return;const t=c.currentTime;
+      [660,520,390].forEach((hz,i)=>{const o=c.createOscillator(),g=c.createGain();o.type="triangle";o.frequency.setValueAtTime(hz,t+i*.075);o.frequency.exponentialRampToValueAtTime(hz*.62,t+i*.075+.16);g.gain.setValueAtTime(.0001,t+i*.075);g.gain.exponentialRampToValueAtTime(.12,t+i*.075+.012);g.gain.exponentialRampToValueAtTime(.0001,t+i*.075+.2);o.connect(g);g.connect(c.destination);o.start(t+i*.075);o.stop(t+i*.075+.21);});
+    }catch{}}
+  function playPickSound(){
+    if(!soundOn)return;try{const c=getAudioContext();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.setValueAtTime(480,t);o.frequency.exponentialRampToValueAtTime(720,t+.055);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.055,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.1);}catch{}}
+  function triggerDiceRoll(){
+    const d=$("dice");if(!d)return;d.classList.remove("rolling");void d.offsetWidth;d.classList.add("rolling");playDiceSound();setTimeout(()=>d.classList.remove("rolling"),1050);
+  }
+  function playStepSound(){
+    if(!soundOn)return;
+    try{
+      const c=getAudioContext();if(!c)return;const t=c.currentTime;
+      // A short falling pitch plus a tiny rounded splash overtone.
+      const o=c.createOscillator(),g=c.createGain();o.type="sine";
+      o.frequency.setValueAtTime(920,t);o.frequency.exponentialRampToValueAtTime(430,t+.105);
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.042,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.15);
+      o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.16);
+      const bubble=c.createOscillator(),bg=c.createGain();bubble.type="sine";
+      bubble.frequency.setValueAtTime(1380,t+.018);bubble.frequency.exponentialRampToValueAtTime(760,t+.075);
+      bg.gain.setValueAtTime(.0001,t+.018);bg.gain.exponentialRampToValueAtTime(.014,t+.026);bg.gain.exponentialRampToValueAtTime(.0001,t+.095);
+      bubble.connect(bg);bg.connect(c.destination);bubble.start(t+.018);bubble.stop(t+.1);
+    }catch{}
+  }
+  function toggleSound(){soundOn=!soundOn;syncAudioButtons();}
+  $("soundBtn").addEventListener("click",toggleSound);
+  $("settingsSoundBtn").addEventListener("click",toggleSound);
+  $("settingsMusicBtn").addEventListener("click",toggleMusic);
+  $("settingsBtn").addEventListener("click",()=>{$("settingsOverlay").classList.remove("hidden");$("settingsBtn").setAttribute("aria-expanded","true");});
+  function closeSettings(){$("settingsOverlay").classList.add("hidden");$("settingsBtn").setAttribute("aria-expanded","false");}
+  $("closeSettings").addEventListener("click",closeSettings);
+  $("settingsOverlay").addEventListener("click",e=>{if(e.target===$("settingsOverlay"))closeSettings();});
+  $("restartGameBtn").addEventListener("click",()=>{if(!roomState?.computerMode)return;if(confirm("Restart this computer game from the beginning?")){closeSettings();socket.emit("restart-computer");}});
+  $("exitGameBtn").addEventListener("click",()=>{if(!confirm("Exit this game?"))return;closeSettings();socket.emit("leave-game");socket.once("leave-ok",()=>{localStorage.removeItem("chanda-room");localStorage.removeItem("chanda-token");localStorage.removeItem("chanda-seat");location.href=location.pathname;});setTimeout(()=>{if(roomState){localStorage.removeItem("chanda-room");localStorage.removeItem("chanda-token");localStorage.removeItem("chanda-seat");location.href=location.pathname;}},900);});
+  $("rematchBtn").addEventListener("click",()=>socket.emit("rematch"));
+  $("themeBtn").addEventListener("click",()=>{const dark=document.documentElement.dataset.theme!=="dark";document.documentElement.dataset.theme=dark?"dark":"light";localStorage.setItem("chanda-theme",dark?"dark":"light");$("themeBtn").textContent=dark?"Light mode":"Dark mode";});
+  const savedTheme=localStorage.getItem("chanda-theme");if(savedTheme){document.documentElement.dataset.theme=savedTheme;$("themeBtn").textContent=savedTheme==="dark"?"Light mode":"Dark mode";}
+  timerInterval=setInterval(()=>{if(roomState?.started&&!roomState.game.finished&&roomState.turnDeadline){const remaining=Math.max(0,Math.ceil((roomState.turnDeadline-Date.now())/1000));$("turnTimer").textContent=`Turn timer: ${remaining}s`; }},500);
+  showScreen("welcomeScreen");
+  const initialRoom=new URLSearchParams(location.search).get("room");
+  if(initialRoom){$("roomInput").value=initialRoom.toUpperCase();}
+})();
+</script>
+</body>
+</html>
